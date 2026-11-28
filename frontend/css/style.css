@@ -1,0 +1,946 @@
+
+/* ==========================================
+   BLACKSTEEL SELLER
+   IDENTIDAD VISUAL GENERAL
+========================================== */
+
+:root {
+    --color-primary: #111827;
+    --color-secondary: #1e293b;
+
+    --color-accent: #38bdf8;
+    --color-accent-hover: #0ea5e9;
+
+    --color-background: #f1f5f9;
+    --color-surface: #ffffff;
+
+    --color-text: #1e293b;
+    --color-muted: #64748b;
+    --color-white: #ffffff;
+
+    --color-border: #e2e8f0;
+
+    --shadow: 0 4px 15px rgba(15, 23, 42, 0.08);
+    --radius: 10px;
+}
+
+/* ==========================================
+   CONFIGURACIÓN GENERAL
+========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--color-background);
+    color: var(--color-text);
+    line-height: 1.6;
+}
+
+/* ==========================================
+   ENCABEZADO
+========================================== */
+
+header {
+    width: 100%;
+    background: linear-gradient(
+        135deg,
+        var(--color-primary),
+        var(--color-secondary)
+    );
+
+    padding: 20px 5%;
+    border-bottom: 3px solid var(--color-accent);
+
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* CONTENEDOR DEL MENÚ */
+
+.menu-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+/* LOGO */
+
+.brand {
+    display: flex;
+    align-items: baseline;
+    gap: 20px;
+}
+
+.brand h1 {
+    color: var(--color-white);
+    font-size: 32px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin: 0;
+}
+
+.brand .subtitle {
+    color: var(--color-accent);
+    font-size: 16px;
+    margin: 0;
+}
+
+/* NAVEGACIÓN */
+
+nav {
+    margin-left: auto;
+}
+
+.menu {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    list-style: none;
+}
+
+.menu li a {
+    color: #e2e8f0;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+.menu li a:hover {
+    color: var(--color-accent);
+}
+
+/* BOTÓN LOGIN */
+
+.menu li .login-button {
+    background-color: var(--color-accent);
+    color: var(--color-primary);
+    padding: 10px 22px;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+}
+
+.menu li .login-button:hover {
+    background-color: var(--color-accent-hover);
+    color: var(--color-white);
+}
+
+/* ==========================================
+   PRESENTACIÓN PRINCIPAL - INICIO
+========================================== */
+
+#hero {
+    min-height: 420px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 20px;
+
+    background: linear-gradient(
+        120deg,
+        #111827 0%,
+        #1e293b 65%,
+        #164e63 100%
+    );
+
+    color: var(--color-white);
+}
+
+.hero-content {
+    max-width: 750px;
+}
+
+.hero-content h2 {
+    font-size: 40px;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+}
+
+.hero-content h2::after {
+    content: "";
+    display: block;
+    width: 65px;
+    height: 4px;
+    background-color: var(--color-accent);
+    margin: 18px auto 0;
+    border-radius: 5px;
+}
+
+.hero-content p {
+    font-size: 18px;
+    line-height: 1.6;
+    color: #cbd5e1;
+    margin-bottom: 30px;
+}
+
+/* BOTÓN DEL CATÁLOGO */
+
+.cta-button {
+    display: inline-block;
+    padding: 13px 30px;
+
+    background-color: var(--color-accent);
+    color: var(--color-primary);
+
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 7px;
+
+    transition: all 0.3s ease;
+}
+
+.cta-button:hover {
+    background-color: var(--color-accent-hover);
+    color: var(--color-white);
+    transform: translateY(-3px);
+}
+
+/* ==========================================
+   SECCIÓN DE SERVICIOS
+========================================== */
+
+#servicios {
+    padding: 60px 5%;
+    background-color: var(--color-background);
+    text-align: center;
+}
+
+#servicios > h2 {
+    width: 100%;
+    font-size: 30px;
+    color: var(--color-text);
+    margin-bottom: 35px;
+}
+
+#servicios > h2::after {
+    content: "";
+    display: block;
+    width: 55px;
+    height: 4px;
+    background-color: var(--color-accent);
+    margin: 12px auto 0;
+    border-radius: 5px;
+}
+
+/* CONTENEDOR DE SERVICIOS */
+
+.servicios-container {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    flex-wrap: wrap;
+    gap: 25px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* TARJETAS DE SERVICIOS */
+
+.servicio {
+    flex: 1 1 260px;
+    max-width: 350px;
+
+    padding: 30px 25px;
+
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+
+    box-shadow: var(--shadow);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.servicio:hover {
+    transform: translateY(-5px);
+    border-color: var(--color-accent);
+
+    box-shadow: 0 7px 20px rgba(14, 165, 233, 0.13);
+}
+
+.servicio h3 {
+    font-size: 20px;
+    color: var(--color-secondary);
+    margin-bottom: 15px;
+}
+
+.servicio p {
+    font-size: 15px;
+    color: var(--color-muted);
+    line-height: 1.6;
+}
+
+/* ==========================================
+   PÁGINAS INTERNAS
+========================================== */
+
+.page-heading {
+    background: linear-gradient(
+        120deg,
+        #111827,
+        #164e63
+    );
+
+    color: var(--color-white);
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.page-heading-content {
+    max-width: 850px;
+    margin: auto;
+}
+
+.page-heading-content h2 {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.page-heading-content p {
+    color: #cbd5e1;
+    font-size: 16px;
+}
+
+/* ==========================================
+   PÁGINA DE CATÁLOGO
+========================================== */
+
+.catalogo-section {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+    text-align: left;
+}
+
+/* ENCABEZADOS */
+
+.busqueda-general h2,
+.busqueda-vehiculo h2,
+.catalogo-filtros h2,
+.resultados-catalogo h2 {
+    margin-bottom: 10px;
+    color: var(--color-primary);
+}
+
+.busqueda-general p,
+.busqueda-vehiculo p {
+    color: var(--color-muted);
+    margin-bottom: 18px;
+}
+
+/* TARJETAS DE BÚSQUEDA */
+
+.busqueda-general,
+.busqueda-vehiculo {
+    background: var(--color-surface);
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+/* CAMPOS */
+
+.busqueda-general input,
+.filtro select,
+.filtro input,
+.catalogo-filtros select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--color-border);
+    border-radius: 7px;
+    font-size: 15px;
+    background: var(--color-white);
+}
+
+.busqueda-general input:focus,
+.filtro select:focus,
+.filtro input:focus,
+.catalogo-filtros select:focus {
+    outline: 2px solid var(--color-accent);
+    border-color: var(--color-accent);
+}
+
+/* FILTROS POR VEHÍCULO */
+
+.filtros-vehiculo {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.filtro {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.filtro label {
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+/* CATEGORÍAS */
+
+.catalogo-filtros {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 30px 0;
+}
+
+.catalogo-filtros h2 {
+    width: 100%;
+}
+
+.catalogo-filtros select {
+    max-width: 300px;
+}
+
+.limpiar-button,
+.producto-button {
+    border: none;
+    background: var(--color-primary);
+    color: var(--color-white);
+    padding: 12px 18px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.2s ease;
+}
+
+.limpiar-button:hover,
+.producto-button:hover {
+    background: var(--color-accent-hover);
+}
+
+/* RESULTADOS */
+
+.resultados-catalogo {
+    margin: 30px 0 20px;
+}
+
+.resultados-catalogo p {
+    color: var(--color-muted);
+}
+
+/* PRODUCTOS */
+
+.catalogo-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+.producto-card {
+    background: var(--color-surface);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: transform 0.2s ease;
+}
+
+.producto-card:hover {
+    transform: translateY(-4px);
+}
+
+.producto-imagen {
+    height: 180px;
+    background: #e2e8f0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--color-muted);
+}
+
+.producto-info {
+    padding: 18px;
+}
+
+.producto-categoria {
+    display: inline-block;
+    color: var(--color-accent-hover);
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.producto-info h3 {
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+.producto-info p {
+    color: var(--color-muted);
+    font-size: 14px;
+    margin-bottom: 7px;
+}
+
+.producto-info .producto-precio {
+    color: var(--color-primary);
+    font-size: 20px;
+    font-weight: 700;
+    margin: 15px 0;
+}
+
+.producto-button {
+    width: 100%;
+}
+
+.sin-resultados {
+    text-align: center;
+    padding: 30px;
+    color: var(--color-muted);
+}
+
+/* ADAPTACIÓN RESPONSIVE */
+
+@media (max-width: 900px) {
+    .catalogo-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .filtros-vehiculo {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+    .catalogo-container,
+    .filtros-vehiculo {
+        grid-template-columns: 1fr;
+    }
+
+    .catalogo-filtros {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .catalogo-filtros select {
+        max-width: none;
+    }
+
+    .limpiar-button {
+        width: 100%;
+    }
+}
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+.footer {
+    background: linear-gradient(
+        135deg,
+        var(--color-primary),
+        var(--color-secondary)
+    );
+
+    color: var(--color-white);
+    padding: 35px 20px;
+    text-align: center;
+
+    border-top: 3px solid var(--color-accent);
+}
+
+.footer-content h3 {
+    color: var(--color-white);
+    margin-bottom: 12px;
+}
+
+.footer-content p {
+    color: #cbd5e1;
+    margin-bottom: 10px;
+}
+
+.footer-content .copyright {
+    color: #94a3b8;
+    font-size: 13px;
+    margin-top: 20px;
+    margin-bottom: 0;
+}
+
+/* ==========================================
+   ADAPTACIÓN PARA TABLETS Y CELULARES
+========================================== */
+
+@media (max-width: 768px) {
+
+    .menu-container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    nav {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .menu {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 18px;
+    }
+
+    #hero {
+        min-height: 350px;
+        padding: 40px 20px;
+    }
+
+    .hero-content h2 {
+        font-size: 29px;
+    }
+
+    .hero-content p {
+        font-size: 16px;
+    }
+
+    #servicios {
+        padding: 40px 20px;
+    }
+
+    .servicios-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .servicio {
+        width: 100%;
+        max-width: 400px;
+    }
+
+    .page-heading-content h2 {
+        font-size: 29px;
+    }
+}
+
+/* ==========================================
+   ADAPTACIÓN PARA CELULARES PEQUEÑOS
+========================================== */
+
+@media (max-width: 480px) {
+
+    .brand {
+        gap: 12px;
+    }
+
+    .brand h1 {
+        font-size: 23px;
+    }
+
+    .brand .subtitle {
+        font-size: 14px;
+    }
+
+    .menu {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .hero-content h2 {
+        font-size: 26px;
+    }
+
+    .catalogo-section {
+        padding: 40px 20px;
+    }
+}
+
+
+/* =================================
+   CATÁLOGO BLACKSTEEL SELLER
+================================= */
+
+.catalogo-section {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.busqueda-general,
+.busqueda-vehiculo {
+    background: var(--color-surface);
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.busqueda-general h2,
+.busqueda-vehiculo h2,
+.catalogo-filtros h2,
+.resultados-catalogo h2 {
+    margin-bottom: 10px;
+    color: var(--color-primary);
+}
+
+.busqueda-general p,
+.busqueda-vehiculo p {
+    color: var(--color-muted);
+    margin-bottom: 18px;
+}
+
+.busqueda-general input,
+.filtro select,
+.filtro input,
+.catalogo-filtros select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--color-border);
+    border-radius: 7px;
+    font-size: 15px;
+    background: var(--color-white);
+}
+
+.busqueda-general input:focus,
+.filtro select:focus,
+.filtro input:focus,
+.catalogo-filtros select:focus {
+    outline: 2px solid var(--color-accent);
+    border-color: var(--color-accent);
+}
+
+.filtros-vehiculo {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.filtro {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.filtro label {
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+.catalogo-filtros {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 30px 0;
+}
+
+.catalogo-filtros h2 {
+    width: 100%;
+}
+
+.catalogo-filtros select {
+    max-width: 300px;
+}
+
+.limpiar-button,
+.producto-button {
+    border: none;
+    background: var(--color-primary);
+    color: var(--color-white);
+    padding: 12px 18px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.2s ease;
+}
+
+.limpiar-button:hover,
+.producto-button:hover {
+    background: var(--color-accent-hover);
+}
+
+.resultados-catalogo {
+    margin: 30px 0 20px;
+}
+
+.resultados-catalogo p {
+    color: var(--color-muted);
+}
+
+.catalogo-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+.producto-card {
+    background: var(--color-surface);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: transform 0.2s ease;
+}
+
+.producto-card:hover {
+    transform: translateY(-4px);
+}
+
+.producto-imagen {
+    height: 180px;
+    background: #e2e8f0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--color-muted);
+}
+
+.producto-info {
+    padding: 18px;
+}
+
+.producto-categoria {
+    display: inline-block;
+    color: var(--color-accent-hover);
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.producto-info h3 {
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+.producto-info p {
+    color: var(--color-muted);
+    font-size: 14px;
+    margin-bottom: 7px;
+}
+
+.producto-info .producto-precio {
+    color: var(--color-primary);
+    font-size: 20px;
+    font-weight: 700;
+    margin: 15px 0;
+}
+
+.producto-button {
+    width: 100%;
+}
+
+.sin-resultados {
+    text-align: center;
+    padding: 30px;
+    color: var(--color-muted);
+}
+
+/* Diseño adaptable */
+
+@media (max-width: 900px) {
+    .catalogo-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .filtros-vehiculo {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+    .catalogo-container,
+    .filtros-vehiculo {
+        grid-template-columns: 1fr;
+    }
+
+    .catalogo-filtros {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .catalogo-filtros select {
+        max-width: none;
+    }
+
+    .limpiar-button {
+        width: 100%;
+    }
+}
+
+/* ==========================================
+   FICHA INDIVIDUAL DEL PRODUCTO
+========================================== */
+
+.producto-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+
+    background: rgba(15, 23, 42, 0.75);
+}
+
+.producto-modal[hidden] {
+    display: none;
+}
+
+.producto-modal-contenido {
+    position: relative;
+
+    width: 100%;
+    max-width: 550px;
+
+    padding: 35px;
+
+    background: var(--color-surface);
+    border-radius: var(--radius);
+
+    box-shadow: var(--shadow);
+}
+
+.producto-modal-contenido h2 {
+    color: var(--color-primary);
+    margin: 12px 0;
+}
+
+.producto-modal-contenido p {
+    color: var(--color-muted);
+    margin: 12px 0;
+}
+
+.producto-modal-contenido .producto-precio {
+    color: var(--color-primary);
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.cerrar-modal {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+
+    border: none;
+    background: none;
+
+    font-size: 30px;
+    color: var(--color-muted);
+
+    cursor: pointer;
+}
+
+.cerrar-modal:hover {
+    color: var(--color-accent-hover);
+}

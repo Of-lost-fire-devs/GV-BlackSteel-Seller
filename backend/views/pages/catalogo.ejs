@@ -1,0 +1,258 @@
+<%- include('../partials/header') %>
+<head>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<main>
+    <!-- Encabezado del catálogo -->
+    <section class="page-heading" id="catalogo">
+        <div class="page-heading-content">
+            <h2>Catálogo de repuestos</h2>
+            <p>Encontrá los repuestos que necesitás para tu auto o motocicleta.</p>
+        </div>
+    </section>
+
+    <!-- Búsqueda general -->
+    <section class="catalogo-section">
+
+        <div class="busqueda-general">
+            <h2>Buscar repuestos</h2>
+            <p>Ingresá el nombre, código o marca del producto.</p>
+
+            <input
+                type="search"
+                id="busquedaGeneral"
+                placeholder="Ej.: filtro de aceite, pastillas de freno..."
+            >
+        </div>
+
+        <!-- Búsqueda por vehículo -->
+        <div class="busqueda-vehiculo">
+            <h2>Buscá por tu vehículo</h2>
+            <p>Seleccioná las características de tu vehículo para encontrar repuestos compatibles.</p>
+
+            <div class="filtros-vehiculo">
+
+                <div class="filtro">
+                    <div class="filtro">
+    <label for="tipoVehiculo">Tipo de vehículo</label>
+    <select id="tipoVehiculo">
+        <option value="">Todos</option>
+        <option value="auto">Automóvil</option>
+        <option value="moto">Motocicleta</option>
+    </select>
+</div>
+
+<div class="filtro">
+    <label for="marcaVehiculo">Marca</label>
+    <select id="marcaVehiculo">
+        <option value="">Todas</option>
+    </select>
+</div>
+
+<div class="filtro">
+    <label for="modeloVehiculo">Modelo</label>
+    <select id="modeloVehiculo">
+        <option value="">Todos</option>
+    </select>
+</div>
+
+                <div class="filtro">
+                    <label for="anioVehiculo">Año</label>
+                    <input
+                        type="number"
+                        id="anioVehiculo"
+                        placeholder="Ej.: 2020"
+                        min="1950"
+                        max="2099"
+                    >
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Categorías -->
+        <div class="catalogo-filtros">
+            <h2>Categorías</h2>
+
+            <select id="categoriaProducto">
+                <option value="">Todas las categorías</option>
+                <option value="frenos">Frenos</option>
+                <option value="motor">Motor</option>
+                <option value="filtros">Filtros</option>
+                <option value="transmision">Transmisión</option>
+            </select>
+
+            <button type="button" id="limpiarFiltros" class="limpiar-button">
+                Limpiar filtros
+            </button>
+        </div>
+
+        <!-- Resultados -->
+        <div class="resultados-catalogo">
+            <h2>Productos disponibles</h2>
+            <p id="contadorProductos">Mostrando productos de prueba</p>
+        </div>
+
+        <div class="catalogo-container" id="listaProductos">
+
+            <!-- Producto 1 -->
+            <article
+                class="producto-card"
+                data-nombre="pastillas de freno delanteras"
+                data-codigo="FR-001"
+                data-marca="bosch"
+                data-categoria="frenos"
+                data-tipo="auto"
+                data-vehiculo-marca="toyota"
+                data-modelo="corolla"
+                data-anio-desde="2015"
+                data-anio-hasta="2022"
+                data-descripcion="Pastillas de freno delanteras para Toyota Corolla."
+                data-stock="12"
+            >
+                <div class="producto-imagen">
+                    <span>Imagen del producto</span>
+                </div>
+
+                <div class="producto-info">
+                    <span class="producto-categoria">Frenos</span>
+                    <h3>Pastillas de freno delanteras</h3>
+                    <p>Código: FR-001</p>
+                    <p>Marca: Bosch</p>
+                    <p class="producto-precio">$ 25.000</p>
+                    <button type="button" class="producto-button">Ver producto</button>
+                </div>
+            </article>
+
+            <!-- Producto 2 -->
+            <article
+                class="producto-card"
+                data-nombre="filtro de aceite"
+                data-codigo="FL-002"
+                data-marca="mann"
+                data-categoria="filtros"
+                data-tipo="auto"
+                data-vehiculo-marca="volkswagen"
+                data-modelo="gol"
+                data-anio-desde="2010"
+                data-anio-hasta="2020"
+            >
+                <div class="producto-imagen">
+                    <span>Imagen del producto</span>
+                </div>
+
+                <div class="producto-info">
+                    <span class="producto-categoria">Filtros</span>
+                    <h3>Filtro de aceite</h3>
+                    <p>Código: FL-002</p>
+                    <p>Marca: Mann</p>
+                    <p class="producto-precio">$ 12.500</p>
+                    <button type="button" class="producto-button">Ver producto</button>
+                </div>
+            </article>
+
+            <!-- Producto 3 -->
+            <article
+                class="producto-card"
+                data-nombre="kit de transmision"
+                data-codigo="TR-003"
+                data-marca="did"
+                data-categoria="transmision"
+                data-tipo="moto"
+                data-vehiculo-marca="honda"
+                data-modelo="wave"
+                data-anio-desde="2015"
+                data-anio-hasta="2025"
+            >
+                <div class="producto-imagen">
+                    <span>Imagen del producto</span>
+                </div>
+
+                <div class="producto-info">
+                    <span class="producto-categoria">Transmisión</span>
+                    <h3>Kit de transmisión</h3>
+                    <p>Código: TR-003</p>
+                    <p>Marca: DID</p>
+                    <p class="producto-precio">$ 32.000</p>
+                    <button type="button" class="producto-button">Ver producto</button>
+                </div>
+            </article>
+
+            <!-- Producto 4 -->
+            <article
+                class="producto-card"
+                data-nombre="juego de juntas de motor"
+                data-codigo="MT-004"
+                data-marca="taranto"
+                data-categoria="motor"
+                data-tipo="auto"
+                data-vehiculo-marca="toyota"
+                data-modelo="corolla"
+                data-anio-desde="2018"
+                data-anio-hasta="2024"
+            >
+                <div class="producto-imagen">
+                    <span>Imagen del producto</span>
+                </div>
+
+                <div class="producto-info">
+                    <span class="producto-categoria">Motor</span>
+                    <h3>Juego de juntas de motor</h3>
+                    <p>Código: MT-004</p>
+                    <p>Marca: Taranto</p>
+                    <p class="producto-precio">$ 48.000</p>
+                    <button type="button" class="producto-button">Ver producto</button>
+                </div>
+            </article>
+
+        </div>
+
+        <p id="sinResultados" class="sin-resultados" hidden>
+            No encontramos productos que coincidan con tu búsqueda.
+        </p>
+
+        <!-- VENTANA DE INFORMACIÓN DEL PRODUCTO -->
+
+<div class="producto-modal" id="productoModal" hidden>
+
+    <div class="producto-modal-contenido">
+
+        <button
+            type="button"
+            class="cerrar-modal"
+            id="cerrarModal"
+            aria-label="Cerrar ventana"
+        >
+            &times;
+        </button>
+
+        <span class="producto-categoria" id="modalCategoria"></span>
+
+        <h2 id="modalNombre"></h2>
+
+        <p id="modalCodigo"></p>
+
+        <p id="modalMarca"></p>
+
+        <p id="modalDescripcion"></p>
+
+        <p id="modalCompatibilidad"></p>
+
+        <p id="modalStock"></p>
+
+        <p class="producto-precio" id="modalPrecio"></p>
+
+        <button type="button" class="producto-button">
+            Solicitar presupuesto
+        </button>
+
+    </div>
+
+</div>
+
+    </section>
+</main>
+
+<%- include('../partials/footer') %>
+
+<script src="/js/catalogo.js"></script>
