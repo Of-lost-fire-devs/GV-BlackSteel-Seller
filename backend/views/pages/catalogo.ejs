@@ -1,19 +1,35 @@
+
 <%- include('../partials/header') %>
+
 <head>
-    <link rel="stylesheet" href="/css/style.css">
+    <!-- Estilos generales -->
+<link rel="stylesheet" href="/css/base/variables.css">
+<link rel="stylesheet" href="/css/base/global.css">
+
+<!-- Componentes compartidos -->
+<link rel="stylesheet" href="/css/components/header.css">
+<link rel="stylesheet" href="/css/components/footer.css">
+<link rel="stylesheet" href="/css/components/buttons.css">
+<link rel="stylesheet" href="/css/components/page-heading.css">
+
+<!-- Estilos del catálogo -->
+<link rel="stylesheet" href="/css/pages/catalogo.css">
 </head>
+
 <main>
-    <!-- Encabezado del catálogo -->
+
+        <!-- ENCABEZADO DEL CATÁLOGO -->
     <section class="page-heading" id="catalogo">
         <div class="page-heading-content">
             <h2>Catálogo de repuestos</h2>
             <p>Encontrá los repuestos que necesitás para tu auto o motocicleta.</p>
         </div>
     </section>
-
-    <!-- Búsqueda general -->
+    
+<!-- BÚSQUEDA GENERAL -->
     <section class="catalogo-section">
 
+        
         <div class="busqueda-general">
             <h2>Buscar repuestos</h2>
             <p>Ingresá el nombre, código o marca del producto.</p>
@@ -25,7 +41,7 @@
             >
         </div>
 
-        <!-- Búsqueda por vehículo -->
+        <!-- BÚSQUEDA POR VEHÍCULO -->
         <div class="busqueda-vehiculo">
             <h2>Buscá por tu vehículo</h2>
             <p>Seleccioná las características de tu vehículo para encontrar repuestos compatibles.</p>
@@ -33,28 +49,27 @@
             <div class="filtros-vehiculo">
 
                 <div class="filtro">
-                    <div class="filtro">
-    <label for="tipoVehiculo">Tipo de vehículo</label>
-    <select id="tipoVehiculo">
-        <option value="">Todos</option>
-        <option value="auto">Automóvil</option>
-        <option value="moto">Motocicleta</option>
-    </select>
-</div>
+                    <label for="tipoVehiculo">Tipo de vehículo</label>
+                    <select id="tipoVehiculo">
+                        <option value="">Todos</option>
+                        <option value="auto">Automóvil</option>
+                        <option value="moto">Motocicleta</option>
+                    </select>
+                </div>
 
-<div class="filtro">
-    <label for="marcaVehiculo">Marca</label>
-    <select id="marcaVehiculo">
-        <option value="">Todas</option>
-    </select>
-</div>
+                <div class="filtro">
+                    <label for="marcaVehiculo">Marca</label>
+                    <select id="marcaVehiculo">
+                        <option value="">Todas</option>
+                    </select>
+                </div>
 
-<div class="filtro">
-    <label for="modeloVehiculo">Modelo</label>
-    <select id="modeloVehiculo">
-        <option value="">Todos</option>
-    </select>
-</div>
+                <div class="filtro">
+                    <label for="modeloVehiculo">Modelo</label>
+                    <select id="modeloVehiculo">
+                        <option value="">Todos</option>
+                    </select>
+                </div>
 
                 <div class="filtro">
                     <label for="anioVehiculo">Año</label>
@@ -70,7 +85,7 @@
             </div>
         </div>
 
-        <!-- Categorías -->
+        <!-- CATEGORÍAS -->
         <div class="catalogo-filtros">
             <h2>Categorías</h2>
 
@@ -87,18 +102,36 @@
             </button>
         </div>
 
-        <!-- Resultados -->
+        <!-- MI SELECCIÓN -->
+        <div class="mi-seleccion">
+            <div>
+                <h2>Mi selección</h2>
+                <p id="contadorSeleccion">0 productos seleccionados</p>
+            </div>
+
+            <button
+                type="button"
+                id="irPresupuesto"
+                class="producto-button"
+                disabled
+            >
+                Solicitar presupuesto
+            </button>
+        </div>
+
+        <!-- RESULTADOS -->
         <div class="resultados-catalogo">
             <h2>Productos disponibles</h2>
             <p id="contadorProductos">Mostrando productos de prueba</p>
         </div>
 
+        <!-- LISTA DE PRODUCTOS -->
         <div class="catalogo-container" id="listaProductos">
 
-            <!-- Producto 1 -->
+            <!-- PRODUCTO 1 -->
             <article
                 class="producto-card"
-                data-nombre="pastillas de freno delanteras"
+                data-nombre="Pastillas de freno delanteras"
                 data-codigo="FR-001"
                 data-marca="bosch"
                 data-categoria="frenos"
@@ -116,18 +149,41 @@
 
                 <div class="producto-info">
                     <span class="producto-categoria">Frenos</span>
+
                     <h3>Pastillas de freno delanteras</h3>
+
                     <p>Código: FR-001</p>
                     <p>Marca: Bosch</p>
+
                     <p class="producto-precio">$ 25.000</p>
-                    <button type="button" class="producto-button">Ver producto</button>
+
+                    <button type="button" class="producto-button">
+                        Ver producto
+                    </button>
+
+                    <div class="cantidad-seleccion">
+                        <label for="cantidadFR001">Cantidad:</label>
+
+                        <input
+                            type="number"
+                            id="cantidadFR001"
+                            class="cantidad-producto"
+                            value="1"
+                            min="1"
+                            step="1"
+                        >
+                    </div>
+
+                    <button type="button" class="seleccionar-producto">
+                        + Agregar a mi selección
+                    </button>
                 </div>
             </article>
 
-            <!-- Producto 2 -->
+            <!-- PRODUCTO 2 -->
             <article
                 class="producto-card"
-                data-nombre="filtro de aceite"
+                data-nombre="Filtro de aceite"
                 data-codigo="FL-002"
                 data-marca="mann"
                 data-categoria="filtros"
@@ -136,6 +192,8 @@
                 data-modelo="gol"
                 data-anio-desde="2010"
                 data-anio-hasta="2020"
+                data-descripcion="Filtro de aceite para Volkswagen Gol."
+                data-stock="10"
             >
                 <div class="producto-imagen">
                     <span>Imagen del producto</span>
@@ -143,18 +201,41 @@
 
                 <div class="producto-info">
                     <span class="producto-categoria">Filtros</span>
+
                     <h3>Filtro de aceite</h3>
+
                     <p>Código: FL-002</p>
                     <p>Marca: Mann</p>
+
                     <p class="producto-precio">$ 12.500</p>
-                    <button type="button" class="producto-button">Ver producto</button>
+
+                    <button type="button" class="producto-button">
+                        Ver producto
+                    </button>
+
+                    <div class="cantidad-seleccion">
+                        <label for="cantidadFL002">Cantidad:</label>
+
+                        <input
+                            type="number"
+                            id="cantidadFL002"
+                            class="cantidad-producto"
+                            value="1"
+                            min="1"
+                            step="1"
+                        >
+                    </div>
+
+                    <button type="button" class="seleccionar-producto">
+                        + Agregar a mi selección
+                    </button>
                 </div>
             </article>
 
-            <!-- Producto 3 -->
+            <!-- PRODUCTO 3 -->
             <article
                 class="producto-card"
-                data-nombre="kit de transmision"
+                data-nombre="Kit de transmisión"
                 data-codigo="TR-003"
                 data-marca="did"
                 data-categoria="transmision"
@@ -163,6 +244,8 @@
                 data-modelo="wave"
                 data-anio-desde="2015"
                 data-anio-hasta="2025"
+                data-descripcion="Kit de transmisión para Honda Wave."
+                data-stock="8"
             >
                 <div class="producto-imagen">
                     <span>Imagen del producto</span>
@@ -170,18 +253,41 @@
 
                 <div class="producto-info">
                     <span class="producto-categoria">Transmisión</span>
+
                     <h3>Kit de transmisión</h3>
+
                     <p>Código: TR-003</p>
                     <p>Marca: DID</p>
+
                     <p class="producto-precio">$ 32.000</p>
-                    <button type="button" class="producto-button">Ver producto</button>
+
+                    <button type="button" class="producto-button">
+                        Ver producto
+                    </button>
+
+                    <div class="cantidad-seleccion">
+                        <label for="cantidadTR003">Cantidad:</label>
+
+                        <input
+                            type="number"
+                            id="cantidadTR003"
+                            class="cantidad-producto"
+                            value="1"
+                            min="1"
+                            step="1"
+                        >
+                    </div>
+
+                    <button type="button" class="seleccionar-producto">
+                        + Agregar a mi selección
+                    </button>
                 </div>
             </article>
 
-            <!-- Producto 4 -->
+            <!-- PRODUCTO 4 -->
             <article
                 class="producto-card"
-                data-nombre="juego de juntas de motor"
+                data-nombre="Juego de juntas de motor"
                 data-codigo="MT-004"
                 data-marca="taranto"
                 data-categoria="motor"
@@ -190,6 +296,8 @@
                 data-modelo="corolla"
                 data-anio-desde="2018"
                 data-anio-hasta="2024"
+                data-descripcion="Juego de juntas de motor para Toyota Corolla."
+                data-stock="6"
             >
                 <div class="producto-imagen">
                     <span>Imagen del producto</span>
@@ -197,58 +305,84 @@
 
                 <div class="producto-info">
                     <span class="producto-categoria">Motor</span>
+
                     <h3>Juego de juntas de motor</h3>
+
                     <p>Código: MT-004</p>
                     <p>Marca: Taranto</p>
+
                     <p class="producto-precio">$ 48.000</p>
-                    <button type="button" class="producto-button">Ver producto</button>
+
+                    <button type="button" class="producto-button">
+                        Ver producto
+                    </button>
+
+                    <div class="cantidad-seleccion">
+                        <label for="cantidadMT004">Cantidad:</label>
+
+                        <input
+                            type="number"
+                            id="cantidadMT004"
+                            class="cantidad-producto"
+                            value="1"
+                            min="1"
+                            step="1"
+                        >
+                    </div>
+
+                    <button type="button" class="seleccionar-producto">
+                        + Agregar a mi selección
+                    </button>
                 </div>
             </article>
 
         </div>
 
+        <!-- MENSAJE SIN RESULTADOS -->
         <p id="sinResultados" class="sin-resultados" hidden>
             No encontramos productos que coincidan con tu búsqueda.
         </p>
 
         <!-- VENTANA DE INFORMACIÓN DEL PRODUCTO -->
+        <div class="producto-modal" id="productoModal" hidden>
 
-<div class="producto-modal" id="productoModal" hidden>
+            <div class="producto-modal-contenido">
 
-    <div class="producto-modal-contenido">
+                <button
+                    type="button"
+                    class="cerrar-modal"
+                    id="cerrarModal"
+                    aria-label="Cerrar ventana"
+                >
+                    &times;
+                </button>
 
-        <button
-            type="button"
-            class="cerrar-modal"
-            id="cerrarModal"
-            aria-label="Cerrar ventana"
-        >
-            &times;
-        </button>
+                <span class="producto-categoria" id="modalCategoria"></span>
 
-        <span class="producto-categoria" id="modalCategoria"></span>
+                <h2 id="modalNombre"></h2>
 
-        <h2 id="modalNombre"></h2>
+                <p id="modalCodigo"></p>
 
-        <p id="modalCodigo"></p>
+                <p id="modalMarca"></p>
 
-        <p id="modalMarca"></p>
+                <p id="modalDescripcion"></p>
 
-        <p id="modalDescripcion"></p>
+                <p id="modalCompatibilidad"></p>
 
-        <p id="modalCompatibilidad"></p>
+                <p id="modalStock"></p>
 
-        <p id="modalStock"></p>
+                <p class="producto-precio" id="modalPrecio"></p>
 
-        <p class="producto-precio" id="modalPrecio"></p>
+                <button
+                    type="button"
+                    class="seleccionar-producto"
+                    id="agregarDesdeModal"
+                >
+                    + Agregar a mi selección
+                </button>
 
-        <button type="button" class="producto-button">
-            Solicitar presupuesto
-        </button>
-
-    </div>
-
-</div>
+            </div>
+        </div>
 
     </section>
 </main>

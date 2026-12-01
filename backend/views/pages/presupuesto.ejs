@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Presupuestos | BlackSteel Seller</title>
+
+    <!-- Estilos generales -->
+<link rel="stylesheet" href="/css/base/variables.css">
+<link rel="stylesheet" href="/css/base/global.css">
+
+<!-- Componentes compartidos -->
+<link rel="stylesheet" href="/css/components/header.css">
+<link rel="stylesheet" href="/css/components/footer.css">
+<link rel="stylesheet" href="/css/components/buttons.css">
+<link rel="stylesheet" href="/css/components/page-heading.css">
+
+<!-- Estilos de presupuestos -->
+<link rel="stylesheet" href="/css/pages/presupuesto.css">
+</head>
+<body>
+
+    <%- include('../partials/header') %>
+
+    <main>
+
+        <section class="page-heading">
+            <div class="page-heading-content">
+                <h2>Mi presupuesto</h2>
+                <p>Revisá los repuestos que seleccionaste antes de enviar tu solicitud.</p>
+            </div>
+        </section>
+
+        <section class="presupuesto-section">
+
+            <div class="presupuesto-encabezado">
+                <h2>Productos seleccionados</h2>
+                <p id="cantidadProductos">0 productos</p>
+            </div>
+
+            <div id="productosPresupuesto">
+                <p id="presupuestoVacio">
+                    Todavía no seleccionaste ningún producto.
+                </p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <%- include('../partials/footer') %>
+
+    <script src="/js/presupuesto.js"></script>
+
+</body>
+</html>

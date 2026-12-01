@@ -1,0 +1,78 @@
+/* PÁGINA DE LOGIN */
+
+.login-section {
+    min-height: 70vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px 20px;
+}
+
+.login-container {
+    width: 100%;
+    max-width: 420px;
+    background: var(--color-surface);
+    padding: 35px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--color-border);
+}
+
+.login-container h2 {
+    color: var(--color-primary);
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.login-container label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: bold;
+    color: var(--color-text);
+}
+
+.login-container input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.login-container input:focus {
+    outline: none;
+    border-color: var(--color-accent);
+}
+
+.login-container button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background: var(--color-accent);
+    color: var(--color-primary);
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.login-container button:hover {
+    background: var(--color-accent-hover);
+    color: var(--color-white);
+}
+
+.login-container p {
+    text-align: center;
+    color: var(--color-muted);
+    margin-top: 18px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 480px) {
+    .login-container {
+        padding: 25px 20px;
+    }
+}

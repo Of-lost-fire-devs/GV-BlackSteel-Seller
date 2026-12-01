@@ -1,0 +1,163 @@
+
+/* ==========================================
+   PÁGINA DE INICIO
+   BLACKSTEEL SELLER
+========================================== */
+
+/* PRESENTACIÓN PRINCIPAL */
+
+#hero {
+    min-height: 420px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 20px;
+
+    background: linear-gradient(
+        120deg,
+        #111827 0%,
+        #1e293b 65%,
+        #164e63 100%
+    );
+
+    color: var(--color-white);
+}
+
+.hero-content {
+    max-width: 750px;
+}
+
+.hero-content h2 {
+    font-size: 40px;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+}
+
+.hero-content h2::after {
+    content: "";
+    display: block;
+    width: 65px;
+    height: 4px;
+    background-color: var(--color-accent);
+    margin: 18px auto 0;
+    border-radius: 5px;
+}
+
+.hero-content p {
+    font-size: 18px;
+    line-height: 1.6;
+    color: #cbd5e1;
+    margin-bottom: 30px;
+}
+
+/* SECCIÓN DE SERVICIOS */
+
+#servicios {
+    padding: 60px 5%;
+    background-color: var(--color-background);
+    text-align: center;
+}
+
+#servicios > h2 {
+    width: 100%;
+    font-size: 30px;
+    color: var(--color-text);
+    margin-bottom: 35px;
+}
+
+#servicios > h2::after {
+    content: "";
+    display: block;
+    width: 55px;
+    height: 4px;
+    background-color: var(--color-accent);
+    margin: 12px auto 0;
+    border-radius: 5px;
+}
+
+/* CONTENEDOR DE SERVICIOS */
+
+.servicios-container {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    flex-wrap: wrap;
+    gap: 25px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* TARJETAS */
+
+.servicio {
+    flex: 1 1 260px;
+    max-width: 350px;
+    padding: 30px 25px;
+
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+
+    box-shadow: var(--shadow);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.servicio:hover {
+    transform: translateY(-5px);
+    border-color: var(--color-accent);
+    box-shadow: 0 7px 20px rgba(14, 165, 233, 0.13);
+}
+
+.servicio h3 {
+    font-size: 20px;
+    color: var(--color-secondary);
+    margin-bottom: 15px;
+}
+
+.servicio p {
+    font-size: 15px;
+    color: var(--color-muted);
+    line-height: 1.6;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+    #hero {
+        min-height: 350px;
+        padding: 40px 20px;
+    }
+
+    .hero-content h2 {
+        font-size: 29px;
+    }
+
+    .hero-content p {
+        font-size: 16px;
+    }
+
+    #servicios {
+        padding: 40px 20px;
+    }
+
+    .servicios-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .servicio {
+        width: 100%;
+        max-width: 400px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-content h2 {
+        font-size: 26px;
+    }
+}

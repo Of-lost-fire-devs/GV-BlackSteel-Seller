@@ -15,6 +15,11 @@ const contadorProductos = document.getElementById('contadorProductos');
 const sinResultados = document.getElementById('sinResultados');
 const limpiarFiltros = document.getElementById('limpiarFiltros');
 
+// Elementos de selección
+const contadorSeleccion = document.getElementById('contadorSeleccion');
+const irPresupuesto = document.getElementById('irPresupuesto');
+const agregarDesdeModal = document.getElementById('agregarDesdeModal');
+
 // ==========================================
 // MARCAS Y MODELOS DISPONIBLES
 // ==========================================
@@ -30,10 +35,112 @@ const vehiculosDisponibles = {
 };
 
 // ==========================================
+// SELECCIÓN DE PRODUCTOS
+// ==========================================
+
+// Recuperar los productos guardados
+let seleccion = [];
+
+try {
+    seleccion = JSON.parse(localStorage.getItem('presupuesto')) || [];
+} catch (error) {
+    seleccion = [];
+}
+
+// Guardar selección
+function guardarSeleccion() {
+    localStorage.setItem('presupuesto', JSON.stringify(seleccion));
+}
+
+function obtenerDatosProducto(producto) {
+
+    const campoCantidad = producto.querySelector('.cantidad-producto');
+
+    let cantidad = Number(campoCantidad.value);
+
+    if (!Number.isInteger(cantidad) || cantidad < 1) {
+        cantidad = 1;
+        campoCantidad.value = 1;
+    }
+
+    return {
+        codigo: producto.dataset.codigo,
+        nombre: producto.dataset.nombre,
+        marca: producto.dataset.marca,
+        precio: producto.querySelector('.producto-precio').textContent,
+        cantidad: cantidad
+    };
+}
+
+// Comprobar si un producto está seleccionado
+function estaSeleccionado(codigo) {
+    return seleccion.some(item => item.codigo === codigo);
+}
+
+// Actualizar botones y contador
+function actualizarSeleccion() {
+
+    contadorSeleccion.textContent =
+        seleccion.length === 1
+            ? '1 producto seleccionado'
+            : `${seleccion.length} productos seleccionados`;
+
+    irPresupuesto.disabled = seleccion.length === 0;
+
+    // Actualizar botones de cada tarjeta
+    productos.forEach(producto => {
+
+        const boton = producto.querySelector('.seleccionar-producto');
+
+        const seleccionado = estaSeleccionado(producto.dataset.codigo);
+
+        boton.textContent = seleccionado
+            ? 'Quitar de mi selección'
+            : '+ Agregar a mi selección';
+
+        boton.classList.toggle('seleccionado', seleccionado);
+    });
+
+    // Actualizar botón de la ventana del producto
+    if (productoSeleccionado && agregarDesdeModal) {
+
+        const seleccionado = estaSeleccionado(
+            productoSeleccionado.dataset.codigo
+        );
+
+        agregarDesdeModal.textContent = seleccionado
+            ? 'Quitar de mi selección'
+            : '+ Agregar a mi selección';
+
+        agregarDesdeModal.classList.toggle('seleccionado', seleccionado);
+    }
+}
+
+// Agregar o quitar un producto
+function cambiarSeleccion(producto) {
+
+    const datosProducto = obtenerDatosProducto(producto);
+
+    const indice = seleccion.findIndex(
+        item => item.codigo === datosProducto.codigo
+    );
+
+    if (indice !== -1) {
+        seleccion.splice(indice, 1);
+    } else {
+        seleccion.push(datosProducto);
+    }
+
+    guardarSeleccion();
+    actualizarSeleccion();
+}
+
+// ==========================================
 // ACTUALIZAR MARCAS
 // ==========================================
 
 function actualizarMarcas() {
+
     const tipo = tipoVehiculo.value;
 
     marcaVehiculo.innerHTML = '<option value="">Todas</option>';
@@ -47,6 +154,7 @@ function actualizarMarcas() {
     const marcas = vehiculosDisponibles[tipo];
 
     Object.keys(marcas).forEach(marca => {
+
         const opcion = document.createElement('option');
 
         opcion.value = marca;
@@ -64,6 +172,7 @@ function actualizarMarcas() {
 // ==========================================
 
 function actualizarModelos() {
+
     const tipo = tipoVehiculo.value;
     const marca = marcaVehiculo.value;
 
@@ -77,6 +186,7 @@ function actualizarModelos() {
     const modelos = vehiculosDisponibles[tipo][marca];
 
     modelos.forEach(modelo => {
+
         const opcion = document.createElement('option');
 
         opcion.value = modelo;
@@ -94,6 +204,7 @@ function actualizarModelos() {
 // ==========================================
 
 function filtrarProductos() {
+
     const texto = busquedaGeneral.value.trim().toLowerCase();
     const tipo = tipoVehiculo.value;
     const marca = marcaVehiculo.value;
@@ -104,7 +215,8 @@ function filtrarProductos() {
     let cantidadVisibles = 0;
 
     productos.forEach(producto => {
-        const nombre = producto.dataset.nombre;
+
+        const nombre = producto.dataset.nombre.toLowerCase();
         const codigo = producto.dataset.codigo.toLowerCase();
         const marcaProducto = producto.dataset.marca.toLowerCase();
 
@@ -174,6 +286,7 @@ categoriaProducto.addEventListener('change', filtrarProductos);
 // ==========================================
 
 limpiarFiltros.addEventListener('click', () => {
+
     busquedaGeneral.value = '';
     tipoVehiculo.value = '';
     marcaVehiculo.value = '';
@@ -190,7 +303,6 @@ limpiarFiltros.addEventListener('click', () => {
 
 filtrarProductos();
 
-
 // ==========================================
 // FICHA INDIVIDUAL DEL PRODUCTO
 // ==========================================
@@ -198,18 +310,22 @@ filtrarProductos();
 const productoModal = document.getElementById('productoModal');
 const cerrarModal = document.getElementById('cerrarModal');
 
+let productoSeleccionado = null;
+
 productos.forEach(producto => {
 
-    const boton = producto.querySelector('.producto-button');
+    // Botón Ver producto
+    const botonVer = producto.querySelector('.producto-button');
 
-    boton.addEventListener('click', () => {
+    botonVer.addEventListener('click', () => {
+
+        productoSeleccionado = producto;
 
         const nombre = producto.querySelector('h3').textContent;
         const categoria = producto.querySelector('.producto-categoria').textContent;
         const precio = producto.querySelector('.producto-precio').textContent;
 
         document.getElementById('modalNombre').textContent = nombre;
-
         document.getElementById('modalCategoria').textContent = categoria;
 
         document.getElementById('modalCodigo').textContent =
@@ -219,36 +335,98 @@ productos.forEach(producto => {
             `Marca: ${producto.dataset.marca}`;
 
         document.getElementById('modalDescripcion').textContent =
-            producto.dataset.descripcion;
+            producto.dataset.descripcion || 'Sin descripción disponible.';
 
         document.getElementById('modalCompatibilidad').textContent =
             `Compatible con: ${producto.dataset.vehiculoMarca} ${producto.dataset.modelo}, años ${producto.dataset.anioDesde} a ${producto.dataset.anioHasta}`;
 
         document.getElementById('modalStock').textContent =
-            `Stock disponible: ${producto.dataset.stock} unidades`;
+            `Stock disponible: ${producto.dataset.stock || 'No informado'} unidades`;
 
         document.getElementById('modalPrecio').textContent = precio;
 
         productoModal.hidden = false;
+
+        actualizarSeleccion();
     });
 
+    const botonSeleccionar = producto.querySelector('.seleccionar-producto');
+const campoCantidad = producto.querySelector('.cantidad-producto');
+
+// Agregar o quitar producto
+botonSeleccionar.addEventListener('click', () => {
+    cambiarSeleccion(producto);
 });
 
-// Cerrar ventana
+// Actualizar cantidad si el producto ya está seleccionado
+campoCantidad.addEventListener('change', () => {
+
+    let cantidad = Number(campoCantidad.value);
+
+    if (!Number.isInteger(cantidad) || cantidad < 1) {
+        cantidad = 1;
+        campoCantidad.value = 1;
+    }
+
+    const productoGuardado = seleccion.find(
+        item => item.codigo === producto.dataset.codigo
+    );
+
+    if (productoGuardado) {
+        productoGuardado.cantidad = cantidad;
+        guardarSeleccion();
+    }
+});
+});
+
+// ==========================================
+// AGREGAR O QUITAR DESDE LA VENTANA
+// ==========================================
+
+agregarDesdeModal.addEventListener('click', () => {
+
+    if (!productoSeleccionado) return;
+
+    cambiarSeleccion(productoSeleccionado);
+});
+
+// ==========================================
+// CERRAR VENTANA
+// ==========================================
+
 cerrarModal.addEventListener('click', () => {
     productoModal.hidden = true;
 });
 
-// Cerrar al hacer clic fuera de la ficha
-productoModal.addEventListener('click', (evento) => {
+productoModal.addEventListener('click', evento => {
+
     if (evento.target === productoModal) {
         productoModal.hidden = true;
     }
 });
 
-// Cerrar con Escape
-document.addEventListener('keydown', (evento) => {
+document.addEventListener('keydown', evento => {
+
     if (evento.key === 'Escape') {
         productoModal.hidden = true;
     }
 });
+
+// ==========================================
+// SOLICITAR PRESUPUESTO
+// ==========================================
+
+irPresupuesto.addEventListener('click', () => {
+
+    if (seleccion.length === 0) return;
+
+    guardarSeleccion();
+
+    window.location.href = '/presupuesto';
+});
+
+// ==========================================
+// INICIAR SELECCIÓN
+// ==========================================
+
+actualizarSeleccion();

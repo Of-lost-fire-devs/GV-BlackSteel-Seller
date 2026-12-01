@@ -1,0 +1,312 @@
+
+/* ==========================================
+   CATÁLOGO - BLACKSTEEL SELLER
+========================================== */
+
+/* CONTENEDOR PRINCIPAL */
+
+.catalogo-section {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+/* BUSCADORES */
+
+.busqueda-general,
+.busqueda-vehiculo {
+    background: var(--color-surface);
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.busqueda-general h2,
+.busqueda-vehiculo h2,
+.catalogo-filtros h2,
+.resultados-catalogo h2 {
+    margin-bottom: 10px;
+    color: var(--color-primary);
+}
+
+.busqueda-general p,
+.busqueda-vehiculo p {
+    color: var(--color-muted);
+    margin-bottom: 18px;
+}
+
+/* CAMPOS DE BÚSQUEDA */
+
+.busqueda-general input,
+.filtro select,
+.filtro input,
+.catalogo-filtros select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--color-border);
+    border-radius: 7px;
+    font-size: 15px;
+    background: var(--color-white);
+}
+
+.busqueda-general input:focus,
+.filtro select:focus,
+.filtro input:focus,
+.catalogo-filtros select:focus {
+    outline: 2px solid var(--color-accent);
+    border-color: var(--color-accent);
+}
+
+/* FILTROS POR VEHÍCULO */
+
+.filtros-vehiculo {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.filtro {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.filtro label {
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+/* FILTROS POR CATEGORÍA */
+
+.catalogo-filtros {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 30px 0;
+}
+
+.catalogo-filtros h2 {
+    width: 100%;
+}
+
+.catalogo-filtros select {
+    max-width: 300px;
+}
+
+/* RESULTADOS */
+
+.resultados-catalogo {
+    margin: 30px 0 20px;
+}
+
+.resultados-catalogo p {
+    color: var(--color-muted);
+}
+
+/* CONTENEDOR DE PRODUCTOS */
+
+.catalogo-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+/* TARJETAS DE PRODUCTOS */
+
+.producto-card {
+    background: var(--color-surface);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: transform 0.2s ease;
+}
+
+.producto-card:hover {
+    transform: translateY(-4px);
+}
+
+.producto-imagen {
+    height: 180px;
+    background: #e2e8f0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--color-muted);
+}
+
+.producto-info {
+    padding: 18px;
+}
+
+.producto-categoria {
+    display: inline-block;
+    color: var(--color-accent-hover);
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.producto-info h3 {
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+.producto-info p {
+    color: var(--color-muted);
+    font-size: 14px;
+    margin-bottom: 7px;
+}
+
+.producto-info .producto-precio {
+    color: var(--color-primary);
+    font-size: 20px;
+    font-weight: 700;
+    margin: 15px 0;
+}
+
+/* PRODUCTOS SIN RESULTADOS */
+
+.sin-resultados {
+    text-align: center;
+    padding: 30px;
+    color: var(--color-muted);
+}
+
+/* MI SELECCIÓN */
+
+.mi-seleccion {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    padding: 25px;
+    margin: 25px 0;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.mi-seleccion h2 {
+    color: var(--color-primary);
+    margin-bottom: 8px;
+}
+
+.mi-seleccion p {
+    color: var(--color-muted);
+}
+
+/* CANTIDAD DE PRODUCTOS */
+
+.cantidad-seleccion {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.cantidad-seleccion label {
+    color: var(--color-primary);
+    font-weight: 600;
+}
+
+.cantidad-producto {
+    width: 85px;
+    padding: 9px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    text-align: center;
+    font-size: 15px;
+}
+
+/* FICHA INDIVIDUAL DEL PRODUCTO - MODAL */
+
+.producto-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+    background: rgba(15, 23, 42, 0.75);
+}
+
+.producto-modal[hidden] {
+    display: none;
+}
+
+.producto-modal-contenido {
+    position: relative;
+    width: 100%;
+    max-width: 550px;
+    padding: 35px;
+
+    background: var(--color-surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.producto-modal-contenido h2 {
+    color: var(--color-primary);
+    margin: 12px 0;
+}
+
+.producto-modal-contenido p {
+    color: var(--color-muted);
+    margin: 12px 0;
+}
+
+.producto-modal-contenido .producto-precio {
+    color: var(--color-primary);
+    font-size: 24px;
+    font-weight: bold;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .catalogo-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .filtros-vehiculo {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+    .catalogo-container,
+    .filtros-vehiculo {
+        grid-template-columns: 1fr;
+    }
+
+    .catalogo-filtros {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .catalogo-filtros select {
+        max-width: none;
+    }
+
+    .limpiar-button {
+        width: 100%;
+    }
+
+    .mi-seleccion {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .producto-modal-contenido {
+        padding: 25px 20px;
+    }
+}

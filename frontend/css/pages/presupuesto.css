@@ -1,0 +1,109 @@
+
+/* ==========================================
+   PÁGINA DE PRESUPUESTOS
+   BLACKSTEEL SELLER
+========================================== */
+
+/* CONTENEDOR PRINCIPAL */
+
+.presupuesto-section {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.presupuesto-section h2 {
+    color: var(--color-primary);
+    margin-bottom: 25px;
+}
+
+/* PRODUCTOS SELECCIONADOS */
+
+.presupuesto-producto {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: 25px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+}
+
+.presupuesto-producto h3 {
+    color: var(--color-primary);
+    margin-bottom: 15px;
+}
+
+.presupuesto-producto p {
+    color: var(--color-muted);
+    margin: 10px 0;
+}
+
+/* SUBTOTALES */
+
+.presupuesto-subtotal {
+    color: var(--color-primary);
+    font-weight: bold;
+}
+
+/* TOTAL DEL PRESUPUESTO */
+
+.presupuesto-total {
+    background: var(--color-primary);
+    color: var(--color-white);
+    padding: 25px;
+    border-radius: var(--radius);
+    margin-top: 30px;
+    text-align: right;
+}
+
+.presupuesto-total h2 {
+    color: var(--color-white);
+    margin-bottom: 10px;
+}
+
+.presupuesto-total p {
+    color: var(--color-accent);
+    font-size: 28px;
+    font-weight: bold;
+}
+
+/* CONTROLES DE CANTIDAD */
+
+.cantidad-controles {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 18px 0;
+}
+
+/* PRODUCTOS VACÍOS */
+
+#presupuestoVacio {
+    background: var(--color-surface);
+    padding: 25px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    color: var(--color-muted);
+    text-align: center;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 550px) {
+    .presupuesto-section {
+        margin: 25px auto;
+        padding: 0 15px;
+    }
+
+    .presupuesto-producto {
+        padding: 20px;
+    }
+
+    .presupuesto-total {
+        padding: 20px;
+    }
+
+    .presupuesto-total p {
+        font-size: 24px;
+    }
+}

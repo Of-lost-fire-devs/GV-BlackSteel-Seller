@@ -944,3 +944,192 @@ nav {
 .cerrar-modal:hover {
     color: var(--color-accent-hover);
 }
+
+/* ==========================================
+   PÁGINA DE PRESUPUESTOS
+========================================== */
+
+.presupuesto-section {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.presupuesto-section h2 {
+    color: var(--color-primary);
+    margin-bottom: 25px;
+}
+
+.presupuesto-producto {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: 25px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+}
+
+.presupuesto-producto h3 {
+    color: var(--color-primary);
+    margin-bottom: 15px;
+}
+
+.presupuesto-producto p {
+    color: var(--color-muted);
+    margin: 10px 0;
+}
+
+/* ==========================================
+   TOTALES DEL PRESUPUESTO
+========================================== */
+
+.presupuesto-subtotal {
+    color: var(--color-primary);
+    font-weight: bold;
+}
+
+.presupuesto-total {
+    background: var(--color-primary);
+    color: var(--color-white);
+    padding: 25px;
+    border-radius: var(--radius);
+    margin-top: 30px;
+    text-align: right;
+}
+
+.presupuesto-total h2 {
+    color: var(--color-white);
+    margin-bottom: 10px;
+}
+
+.presupuesto-total p {
+    color: var(--color-accent);
+    font-size: 28px;
+    font-weight: bold;
+}
+
+/* ==========================================
+   CONTROLES DE CANTIDAD
+========================================== */
+
+.cantidad-controles {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 18px 0;
+}
+
+.cantidad-controles button {
+    width: 35px;
+    height: 35px;
+    border: none;
+    border-radius: 6px;
+    background: var(--color-primary);
+    color: var(--color-white);
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.cantidad-controles button:hover {
+    background: var(--color-accent-hover);
+}
+
+.eliminar-producto {
+    border: none;
+    background: #dc2626;
+    color: white;
+    padding: 10px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.eliminar-producto:hover {
+    background: #b91c1c;
+}
+
+
+/* ==========================================
+   MI SELECCIÓN
+========================================== */
+
+.mi-seleccion {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    padding: 25px;
+    margin: 25px 0;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.mi-seleccion h2 {
+    color: var(--color-primary);
+    margin-bottom: 8px;
+}
+
+.mi-seleccion p {
+    color: var(--color-muted);
+}
+
+/* Botón agregar producto */
+
+.seleccionar-producto {
+    width: 100%;
+    margin-top: 10px;
+    padding: 12px;
+    border: 1px solid var(--color-accent);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+    color: var(--color-primary);
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.seleccionar-producto:hover {
+    background: var(--color-accent);
+    color: white;
+}
+
+.seleccionar-producto.seleccionado {
+    background: var(--color-accent);
+    color: white;
+}
+
+/* Botón solicitar presupuesto deshabilitado */
+
+#irPresupuesto:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
+/* ==========================================
+   CANTIDAD DE PRODUCTOS EN EL CATÁLOGO
+========================================== */
+
+.cantidad-seleccion {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.cantidad-seleccion label {
+    color: var(--color-primary);
+    font-weight: 600;
+}
+
+.cantidad-producto {
+    width: 85px;
+    padding: 9px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    text-align: center;
+    font-size: 15px;
+}
