@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contacto | BlackSteel Seller</title>
+
+    <!-- Estilos generales -->
+    <link rel="stylesheet" href="/css/base/variables.css">
+    <link rel="stylesheet" href="/css/base/global.css">
+
+    <!-- Componentes compartidos -->
+    <link rel="stylesheet" href="/css/components/header.css">
+    <link rel="stylesheet" href="/css/components/footer.css">
+    <link rel="stylesheet" href="/css/components/buttons.css">
+    <link rel="stylesheet" href="/css/components/page-heading.css">
+
+    <!-- Estilos de contacto -->
+    <link rel="stylesheet" href="/css/pages/contacto.css">
+</head>
+
+<body>
+
+    <%- include('../partials/header') %>
+
+    <main>
+
+        <!-- ENCABEZADO -->
+        <section class="page-heading">
+            <div class="page-heading-content">
+                <h2>Contactanos</h2>
+                <p>Estamos para ayudarte con tus consultas sobre repuestos y presupuestos.</p>
+            </div>
+        </section>
+
+        <!-- CONTENIDO DE CONTACTO -->
+        <section class="contacto-section">
+
+            <div class="contacto-container">
+
+                <!-- INFORMACIÓN -->
+                <article class="contacto-info">
+
+                    <h2>Información de contacto</h2>
+
+                    <p>
+                        ¿Tenés alguna consulta? ¿Necesitás información sobre
+                        un repuesto? Comunicate con nosotros.
+                    </p>
+
+                    <div class="contacto-dato">
+                        <span class="contacto-icono">✉</span>
+                        <div>
+                            <h3>Correo electrónico</h3>
+                            <p>Próximamente disponible</p>
+                        </div>
+                    </div>
+
+                    <div class="contacto-dato">
+                        <span class="contacto-icono">☎</span>
+                        <div>
+                            <h3>Teléfono</h3>
+                            <p>Próximamente disponible</p>
+                        </div>
+                    </div>
+
+                    <div class="contacto-dato">
+                        <span class="contacto-icono">⌖</span>
+                        <div>
+                            <h3>Ubicación</h3>
+                            <p>Próximamente disponible</p>
+                        </div>
+                    </div>
+
+                </article>
+
+                <!-- FORMULARIO -->
+                <article class="contacto-formulario">
+
+                    <h2>Envianos tu consulta</h2>
+
+                    <form id="contactoForm">
+
+                        <div class="campo-contacto">
+                            <label for="nombre">Nombre completo</label>
+                            <input
+                                type="text"
+                                id="nombre"
+                                name="nombre"
+                                placeholder="Ingresá tu nombre"
+                                required
+                            >
+                        </div>
+
+                        <div class="campo-contacto">
+                            <label for="email">Correo electrónico</label>
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                placeholder="ejemplo@correo.com"
+                                required
+                            >
+                        </div>
+
+                        <div class="campo-contacto">
+                            <label for="asunto">Asunto</label>
+                            <input
+                                type="text"
+                                id="asunto"
+                                name="asunto"
+                                placeholder="Motivo de tu consulta"
+                                required
+                            >
+                        </div>
+
+                        <div class="campo-contacto">
+                            <label for="mensaje">Mensaje</label>
+                            <textarea
+                                id="mensaje"
+                                name="mensaje"
+                                placeholder="Escribí tu consulta..."
+                                required
+                            ></textarea>
+                        </div>
+
+                        <button type="submit" class="boton-contacto">
+                            Enviar consulta
+                        </button>
+
+                    </form>
+
+                </article>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <%- include('../partials/footer') %>
+
+</body>
+</html>
