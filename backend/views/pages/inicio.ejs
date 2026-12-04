@@ -6,91 +6,46 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>BlackSteel Seller</title>
+    <title>BlackSteel Seller | Inicio</title>
 
     <!-- Estilos generales -->
-<link rel="stylesheet" href="/css/base/variables.css">
-<link rel="stylesheet" href="/css/base/global.css">
+    <link rel="stylesheet" href="/css/base/variables.css">
+    <link rel="stylesheet" href="/css/base/global.css">
 
-<!-- Componentes compartidos -->
-<link rel="stylesheet" href="/css/components/header.css">
-<link rel="stylesheet" href="/css/components/footer.css">
-<link rel="stylesheet" href="/css/components/buttons.css">
+    <!-- Componentes compartidos -->
+    <link rel="stylesheet" href="/css/components/header.css">
+    <link rel="stylesheet" href="/css/components/footer.css">
+    <link rel="stylesheet" href="/css/components/buttons.css">
+    <link rel="stylesheet" href="/css/components/subscriptions.css">
+    <link rel="stylesheet" href="/css/components/catalogo.css">
 
-<!-- Estilos de la página de inicio -->
-<link rel="stylesheet" href="/css/pages/inicio.css">
+    <!-- Estilos de la página de inicio -->
+    <link rel="stylesheet" href="/css/pages/inicio.css">
+
+    <!-- Estilos de servicios -->
+    <link rel="stylesheet" href="/css/pages/servicios.css">
 </head>
 
 <body>
 
-    <!-- Encabezado compartido -->
+    <!-- ENCABEZADO COMPARTIDO -->
     <%- include('../partials/header') %>
 
-    <!-- Contenido principal -->
     <main>
 
-        <!-- Sección de bienvenida -->
-        <section id="hero">
+        <!-- SECCIÓN DE BIENVENIDA -->
+         <%- include('../partials/catalogo') %>
 
-            <div class="hero-content">
+        <!-- SERVICIOS COMPARTIDOS -->
+        <%- include('../partials/servicios') %>
 
-                <h2>Bienvenido a BlackSteel Seller</h2>
-
-                <p>
-                    Encontrá soluciones, productos y herramientas
-                    para administrar y potenciar tu negocio.
-                </p>
-
-                <a href="/catalogo" class="cta-button">
-                    Explorar catálogo
-                </a>
-
-            </div>
-
-        </section>
-
-        <!-- Sección de servicios -->
-        <section id="servicios">
-
-            <h2>Nuestros Servicios</h2>
-
-            <div class="servicios-container">
-
-                <article class="servicio">
-                    <h3>Catálogo de Productos</h3>
-
-                    <p>
-                        Explorá nuestros productos y conocé
-                        las opciones disponibles.
-                    </p>
-                </article>
-
-                <article class="servicio">
-                    <h3>Presupuestos Personalizados</h3>
-
-                    <p>
-                        Consultá y solicitá presupuestos
-                        adaptados a tus necesidades.
-                    </p>
-                </article>
-
-                <article class="servicio">
-                    <h3>Atención al Cliente</h3>
-
-                    <p>
-                        Estamos disponibles para ayudarte
-                        y responder tus consultas.
-                    </p>
-                </article>
-
-            </div>
-
-        </section>
+        <!-- PLANES DE SUSCRIPCIÓN -->
+        <%- include('../partials/suscripciones') %>
 
     </main>
 
-    <!-- Pie de página compartido -->
+    <!-- PIE DE PÁGINA COMPARTIDO -->
     <%- include('../partials/footer') %>
-
+<script src="/js/catalogo-inicio.js"></script>
 </body>
 </html>
