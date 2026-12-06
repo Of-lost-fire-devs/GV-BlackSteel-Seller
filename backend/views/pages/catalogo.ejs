@@ -18,156 +18,285 @@
     <%- include('../partials/header') %>
 
     <main>
+
         <!-- INTRODUCCIÓN DEL CATÁLOGO -->
-<section class="catalogo-intro" id="catalogo">
 
-    <span class="catalogo-etiqueta">BLACKSTEEL SELLER / PRODUCTOS</span>
+        <section class="catalogo-intro" id="catalogo">
 
-    <h2>Encontrá el repuesto que necesitás</h2>
+            <span class="catalogo-etiqueta">
+                BLACKSTEEL SELLER / PRODUCTOS
+            </span>
 
-    <p>
-        Explorá nuestro catálogo de repuestos para autos y motocicletas.
-        Consultá productos, conocé sus características y encontrá opciones
-        compatibles con tu vehículo de manera sencilla.
-    </p>
+            <h2>Encontrá el repuesto que necesitás</h2>
 
-</section>
+            <p>
+                Explorá nuestro catálogo de repuestos para autos y motocicletas.
+                Consultá productos, conocé sus características y encontrá opciones
+                compatibles con tu vehículo de manera sencilla.
+            </p>
 
-<!-- CONTENIDO DEL CATÁLOGO -->
-<section class="catalogo-section">
+        </section>
 
-    <!-- BÚSQUEDA GENERAL -->
-    <div class="busqueda-general">
-        <h2>Buscar repuestos</h2>
-        <p>Ingresá el nombre, código o marca del producto.</p>
+        <!-- CONTENIDO DEL CATÁLOGO -->
 
-        <input
-            type="search"
-            id="busquedaGeneral"
-            placeholder="Ej.: filtro de aceite, pastillas de freno..."
-        >
-    </div>
+        <section class="catalogo-section">
 
-    <!-- BÚSQUEDA POR VEHÍCULO -->
-    <div class="busqueda-vehiculo">
-        <h2>Buscá por tu vehículo</h2>
-        <p>Seleccioná las características de tu vehículo.</p>
+            <!-- BÚSQUEDA GENERAL -->
 
-        <div class="filtros-vehiculo">
+            <div class="busqueda-general">
 
-            <div class="filtro">
-                <label for="tipoVehiculo">Tipo de vehículo</label>
-                <select id="tipoVehiculo">
-                    <option value="">Todos</option>
-                    <option value="auto">Automóvil</option>
-                    <option value="moto">Motocicleta</option>
+                <h2>Buscar repuestos</h2>
+
+                <p>Ingresá el nombre, código o marca del producto.</p>
+
+                <input
+                    type="search"
+                    id="busquedaGeneral"
+                    placeholder="Ej.: filtro de aceite, pastillas de freno..."
+                >
+
+            </div>
+
+            <details class="catalogo-filtros-panel">
+
+            <summary>Filtros</summary>
+
+            <!-- BÚSQUEDA POR VEHÍCULO -->
+
+            <div class="busqueda-vehiculo">
+
+                <h2>Buscá por tu vehículo</h2>
+
+                <p>Seleccioná las características de tu vehículo.</p>
+
+                <div class="filtros-vehiculo">
+
+                    <div class="filtro">
+
+                        <label for="tipoVehiculo">
+                            Tipo de vehículo
+                        </label>
+
+                        <select id="tipoVehiculo">
+
+                            <option value="">Todos</option>
+                            <option value="auto">Automóvil</option>
+                            <option value="moto">Motocicleta</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="filtro">
+
+                        <label for="marcaVehiculo">Marca</label>
+
+                        <select id="marcaVehiculo">
+                            <option value="">Todas</option>
+                        </select>
+
+                    </div>
+
+                    <div class="filtro">
+
+                        <label for="modeloVehiculo">Modelo</label>
+
+                        <select id="modeloVehiculo">
+                            <option value="">Todos</option>
+                        </select>
+
+                    </div>
+
+                    <div class="filtro">
+
+                        <label for="anioVehiculo">Año</label>
+
+                        <input
+                            type="number"
+                            id="anioVehiculo"
+                            placeholder="Ej.: 2020"
+                            min="1950"
+                            max="2099"
+                        >
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- CATEGORÍAS -->
+
+            <div class="catalogo-filtros">
+
+                <h2>Categorías</h2>
+
+                <select id="categoriaProducto">
+
+                    <option value="">Todas las categorías</option>
+                    <option value="frenos">Frenos</option>
+                    <option value="motor">Motor</option>
+                    <option value="filtros">Filtros</option>
+                    <option value="transmision">Transmisión</option>
+                    <option value="suspension">Suspensión</option>
+                    <option value="electricidad">Electricidad</option>
+
                 </select>
+
+                <button
+                    type="button"
+                    id="limpiarFiltros"
+                    class="limpiar-button"
+                >
+                    Limpiar filtros
+                </button>
+
+            </div>
+</details>
+            <!-- RESUMEN SUPERIOR DE SELECCIÓN -->
+
+            <div class="mi-seleccion">
+
+                <div>
+
+                    <h2>Mi selección</h2>
+
+                    <p id="contadorSeleccion" aria-live="polite">
+                        0 productos seleccionados
+                    </p>
+
+                </div>
+
+                <span class="seleccion-ayuda">
+                    Los productos seleccionados aparecen primero.
+                </span>
+
             </div>
 
-            <div class="filtro">
-                <label for="marcaVehiculo">Marca</label>
-                <select id="marcaVehiculo">
-                    <option value="">Todas</option>
-                </select>
+            <!-- RESULTADOS DEL CATÁLOGO -->
+
+            <div class="resultados-catalogo" id="resultadosCatalogo">
+
+                <div>
+
+                    <h2>Todos los productos</h2>
+
+                    <p id="contadorProductos">
+                        Cargando productos...
+                    </p>
+
+                </div>
+
             </div>
 
-            <div class="filtro">
-                <label for="modeloVehiculo">Modelo</label>
-                <select id="modeloVehiculo">
-                    <option value="">Todos</option>
-                </select>
+            <!-- GRILLA DE PRODUCTOS -->
+
+            <div class="grilla-productos" id="listaProductos">
+
+                <!-- Los productos se generan desde catalogo.js -->
+
             </div>
 
-            <div class="filtro">
-                <label for="anioVehiculo">Año</label>
-                <input type="number" id="anioVehiculo"
-                    placeholder="Ej.: 2020" min="1950" max="2099">
+            <!-- MENSAJE SIN RESULTADOS -->
+
+            <p id="sinResultados" class="sin-resultados" hidden>
+                No encontramos productos que coincidan con tu búsqueda.
+            </p>
+
+            <!-- PAGINACIÓN -->
+
+            <div class="catalogo-paginacion" id="catalogoPaginacion">
+
+                <p id="informacionPagina"></p>
+
+                <nav
+                    class="paginacion-controles"
+                    id="controlesPaginacion"
+                    aria-label="Páginas del catálogo"
+                >
+                    <!-- Botones generados desde JavaScript -->
+                </nav>
+
             </div>
 
-        </div>
-    </div>
+            <!-- SELECCIÓN Y PRESUPUESTO INFERIOR -->
 
-    <!-- CATEGORÍAS -->
-    <div class="catalogo-filtros">
-        <h2>Categorías</h2>
+            <div class="catalogo-presupuesto">
 
-        <select id="categoriaProducto">
-            <option value="">Todas las categorías</option>
-            <option value="frenos">Frenos</option>
-            <option value="motor">Motor</option>
-            <option value="filtros">Filtros</option>
-            <option value="transmision">Transmisión</option>
-            <option value="suspension">Suspensión</option>
-            <option value="electricidad">Electricidad</option>
-        </select>
+                <div class="presupuesto-resumen">
 
-        <button type="button" id="limpiarFiltros" class="limpiar-button">
-            Limpiar filtros
-        </button>
-    </div>
+                    <span class="presupuesto-etiqueta">
+                        TU PRÓXIMO PRESUPUESTO
+                    </span>
 
-    
-    <!-- SELECCIÓN -->
-    <div class="mi-seleccion">
-        <div>
-            <h2>Mi selección</h2>
-            <p id="contadorSeleccion">0 productos seleccionados</p>
-        </div>
+                    <h2>¿Encontraste lo que necesitabas?</h2>
 
-        <button type="button" id="irPresupuesto"
-            class="producto-button" disabled>
-            Solicitar presupuesto
-        </button>
-    </div>
+                    <p id="contadorSeleccionInferior" aria-live="polite">
+                        Todavía no seleccionaste productos.
+                    </p>
 
-    <!-- RESULTADOS DEL CATÁLOGO -->
-    <div class="resultados-catalogo">
-        <div>
-            <h2>Todos los productos</h2>
-            <p id="contadorProductos">30 productos disponibles</p>
-        </div>
-    </div>
+                </div>
 
-    <!-- GRILLA DE PRODUCTOS -->
-    <div class="grilla-productos" id="listaProductos">
-        <!-- Los productos se generan desde catalogo.js -->
-    </div>
+                <button
+                    type="button"
+                    id="irPresupuesto"
+                    class="producto-button presupuesto-button"
+                    disabled
+                >
+                    Solicitar presupuesto
+                    <span aria-hidden="true">&rarr;</span>
+                </button>
 
-    <!-- MENSAJE SIN RESULTADOS -->
-    <p id="sinResultados" class="sin-resultados" hidden>
-        No encontramos productos que coincidan con tu búsqueda.
-    </p>
+            </div>
 
-    <!-- VENTANA DE DETALLES DEL PRODUCTO -->
-    <div class="producto-modal" id="productoModal" hidden>
-        <div class="producto-modal-contenido">
+            <!-- VENTANA DE DETALLES DEL PRODUCTO -->
 
-            <button type="button" class="cerrar-modal"
-                id="cerrarModal" aria-label="Cerrar">
-                &times;
-            </button>
+            <div class="producto-modal" id="productoModal" hidden>
 
-            <span class="producto-categoria" id="modalCategoria"></span>
-            <h2 id="modalNombre"></h2>
+                <div class="producto-modal-contenido">
 
-            <p id="modalCodigo"></p>
-            <p id="modalMarca"></p>
-            <p id="modalDescripcion"></p>
-            <p id="modalCompatibilidad"></p>
-            <p id="modalStock"></p>
+                    <button
+                        type="button"
+                        class="cerrar-modal"
+                        id="cerrarModal"
+                        aria-label="Cerrar"
+                    >
+                        &times;
+                    </button>
 
-            <p class="producto-precio" id="modalPrecio"></p>
+                    <span
+                        class="producto-categoria"
+                        id="modalCategoria"
+                    ></span>
 
-            <button type="button" class="seleccionar-producto"
-                id="agregarDesdeModal">
-                Agregar a mi selección
-            </button>
+                    <h2 id="modalNombre"></h2>
 
-        </div>
-    </div>
-</section>
-</main>
+                    <p id="modalCodigo"></p>
+                    <p id="modalMarca"></p>
+                    <p id="modalDescripcion"></p>
+                    <p id="modalCompatibilidad"></p>
+                    <p id="modalStock"></p>
 
+                    <p
+                        class="producto-precio"
+                        id="modalPrecio"
+                    ></p>
+
+                    <button
+                        type="button"
+                        class="seleccionar-producto"
+                        id="agregarDesdeModal"
+                    >
+                        Agregar a mi selección
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
 
     <%- include('../partials/footer') %>
 

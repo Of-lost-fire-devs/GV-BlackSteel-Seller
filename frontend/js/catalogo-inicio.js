@@ -124,7 +124,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let pausado = false;
     let tiempoAnterior = null;
 
-    const velocidad = 35; // Píxeles por segundo
+    const velocidad = 25; // Píxeles por segundo
 
     function moverCarrusel(tiempo) {
 
