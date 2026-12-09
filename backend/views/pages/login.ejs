@@ -28,6 +28,7 @@
     <main class="login-section">
 
         <div class="login-container">
+            <p role="status">El acceso, el registro y la recuperación todavía no están habilitados. No ingreses datos reales.</p>
             <a href="/" class="cerrar-login" aria-label="Volver al inicio">
     &times;
 </a>
@@ -40,7 +41,7 @@
                     Ingresá tus datos para acceder a BlackSteel Seller.
                 </p>
 
-                <form id="loginForm">
+                <form id="loginForm" method="post">
 
                     <div class="input-contenedor">
                         <label for="nombreUsuario">Nombre de usuario</label>
@@ -49,7 +50,7 @@
                             id="nombreUsuario"
                             name="nombreUsuario"
                             placeholder="Ingresá tu usuario"
-                            required
+                            required disabled
                         >
                     </div>
 
@@ -60,13 +61,13 @@
                             id="password"
                             name="password"
                             placeholder="Ingresá tu contraseña"
-                            required
+                            required disabled
                         >
                     </div>
 
                     <div class="aviso-recordar">
                         <label>
-                            <input type="checkbox" name="recordar">
+                            <input type="checkbox" name="recordar" disabled>
                             Recordar mi usuario
                         </label>
 
@@ -75,7 +76,7 @@
                         </button>
                     </div>
 
-                    <button type="submit" class="boton-inicio">
+                    <button type="submit" class="boton-inicio" disabled>
                         Iniciar sesión
                     </button>
 
@@ -99,7 +100,7 @@
                     Completá tus datos para registrarte.
                 </p>
 
-                <form id="registroForm">
+                <form id="registroForm" method="post">
 
                     <div class="input-contenedor">
                         <label for="nuevoUsuario">Nombre de usuario</label>
@@ -108,7 +109,7 @@
                             id="nuevoUsuario"
                             name="nuevoUsuario"
                             placeholder="Elegí un usuario"
-                            required
+                            required disabled
                         >
                     </div>
 
@@ -119,7 +120,7 @@
                             id="emailRegistro"
                             name="emailRegistro"
                             placeholder="ejemplo@correo.com"
-                            required
+                            required disabled
                         >
                     </div>
 
@@ -130,18 +131,18 @@
                             id="passwordRegistro"
                             name="passwordRegistro"
                             placeholder="Creá una contraseña"
-                            required
+                            required disabled
                         >
                     </div>
 
                     <div class="aviso-recordar">
                         <label>
-                            <input type="checkbox" required>
+                            <input type="checkbox" required disabled>
                             Acepto los términos y condiciones.
                         </label>
                     </div>
 
-                    <button type="submit" class="boton-inicio">
+                    <button type="submit" class="boton-inicio" disabled>
                         Crear cuenta
                     </button>
 
@@ -165,7 +166,7 @@
                     Ingresá tus datos para solicitar la recuperación de tu cuenta.
                 </p>
 
-                <form id="recuperacionForm">
+                <form id="recuperacionForm" method="post">
 
                     <div class="input-contenedor">
                         <label for="usuarioRecuperacion">Nombre de usuario</label>
@@ -174,7 +175,7 @@
                             id="usuarioRecuperacion"
                             name="usuarioRecuperacion"
                             placeholder="Ingresá tu usuario"
-                            required
+                            required disabled
                         >
                     </div>
 
@@ -185,11 +186,11 @@
                             id="emailRecuperacion"
                             name="emailRecuperacion"
                             placeholder="Ingresá tu correo"
-                            required
+                            required disabled
                         >
                     </div>
 
-                    <button type="submit" class="boton-inicio">
+                    <button type="submit" class="boton-inicio" disabled>
                         Solicitar recuperación
                     </button>
 

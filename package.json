@@ -4,6 +4,7 @@
   "main": "backend/server.js",
   "scripts": {
     "start": "node backend/server.js",
+    "test": "node --test",
     "dev": "nodemon --exec node backend/server.js"
   },
   "keywords": [],
