@@ -2,7 +2,7 @@ const express = require('express');
 const path = require('path');
 
 const app = express();
-const PORT = 3001;
+const PORT = Number(process.env.PORT ?? 3001);
 
 // Importar rutas
 const pageRoutes = require('./routes/page.routes');
@@ -21,6 +21,6 @@ app.use(express.static(path.join(__dirname, '../frontend'), {
 app.use('/', pageRoutes);
 
 // Iniciar servidor
-app.listen(PORT, () => {
-    console.log(`BlackSteel Seller funcionando en http://localhost:${PORT}`);
+const server = app.listen(PORT, () => {
+    console.log(`BlackSteel Seller funcionando en http://localhost:${server.address().port}`);
 });
