@@ -424,12 +424,20 @@ document.addEventListener('DOMContentLoaded', () => {
             cantidades.set(producto.codigo, cantidad);
 
             seleccion.push({
-                codigo: producto.codigo,
-                nombre: producto.nombre,
-                marca: producto.marca,
-                precio: formatoPrecio(producto.precio),
-                cantidad: cantidad
-            });
+    codigo: producto.codigo,
+    nombre: producto.nombre,
+    marca: producto.marca,
+    precio: formatoPrecio(producto.precio),
+    cantidad: cantidad,
+
+    stock: producto.stock,
+
+    imagen: producto.imagen ||
+        `/imgs/productos/${producto.codigo}.jpg`,
+
+    descripcion: producto.descripcion ||
+        `Repuesto de ${producto.categoria}. Compatible con ${producto.vehiculoMarca} ${producto.modelo}, años ${producto.desde} a ${producto.hasta}.`
+});
 
             // Los seleccionados aparecen primero.
             paginaActual = 1;

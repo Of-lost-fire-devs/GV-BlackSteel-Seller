@@ -1,109 +1,518 @@
-
 /* ==========================================
-   PÁGINA DE PRESUPUESTOS
-   BLACKSTEEL SELLER
+   BLACKSTEEL SELLER - PRESUPUESTOS
 ========================================== */
 
-/* CONTENEDOR PRINCIPAL */
+.presupuesto-main {
+    background: #0f172a;
+    color: #f8fafc;
+    min-height: 75vh;
+}
 
 .presupuesto-section {
     max-width: 1200px;
-    margin: 40px auto;
-    padding: 0 20px;
+    margin: 0 auto;
+    padding: 40px 20px 60px;
 }
 
-.presupuesto-section h2 {
-    color: var(--color-primary);
+.presupuesto-main [hidden] {
+    display: none !important;
+}
+
+/* ENCABEZADO */
+
+.presupuesto-encabezado {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
     margin-bottom: 25px;
 }
 
-/* PRODUCTOS SELECCIONADOS */
+.presupuesto-etiqueta {
+    color: #38bdf8;
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.presupuesto-encabezado h2,
+.resumen-encabezado h2 {
+    color: #f8fafc;
+    font-size: 1.6rem;
+    margin: 8px 0;
+}
+
+.presupuesto-encabezado p,
+.resumen-encabezado p {
+    color: #94a3b8;
+    font-size: .9rem;
+}
+
+/* LISTADO DE PRODUCTOS */
+
+#productosPresupuesto {
+    display: grid;
+    gap: 16px;
+}
 
 .presupuesto-producto {
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius);
-    padding: 25px;
-    margin-bottom: 20px;
-    box-shadow: var(--shadow);
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr) 190px;
+    align-items: center;
+    gap: 24px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 18px;
+    transition: border-color .2s, box-shadow .2s;
 }
 
-.presupuesto-producto h3 {
-    color: var(--color-primary);
-    margin-bottom: 15px;
+.presupuesto-producto:hover {
+    border-color: #38bdf8;
+    box-shadow: 0 0 15px rgba(56, 189, 248, .08);
 }
 
-.presupuesto-producto p {
-    color: var(--color-muted);
+/* IMAGEN DEL PRODUCTO */
+
+.presupuesto-imagen {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 150px;
+    background: #111827;
+    border: 1px solid #334155;
+    border-radius: 9px;
+    overflow: hidden;
+}
+
+.presupuesto-imagen img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 10px;
+}
+
+.presupuesto-imagen-fallback {
+    color: #64748b;
+    font-size: .75rem;
+    text-align: center;
+    padding: 10px;
+}
+
+/* INFORMACIÓN */
+
+.presupuesto-info {
+    min-width: 0;
+}
+
+.presupuesto-codigo {
+    color: #38bdf8;
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .5px;
+}
+
+.presupuesto-info h3 {
+    color: #f8fafc;
+    font-size: 1.15rem;
+    margin: 6px 0 8px;
+    overflow-wrap: anywhere;
+}
+
+.presupuesto-info p {
+    color: #94a3b8;
+    font-size: .85rem;
+    margin: 5px 0;
+    line-height: 1.5;
+}
+
+.presupuesto-info .presupuesto-descripcion {
+    color: #cbd5e1;
     margin: 10px 0;
 }
 
-/* SUBTOTALES */
-
-.presupuesto-subtotal {
-    color: var(--color-primary);
-    font-weight: bold;
+.presupuesto-info .presupuesto-precio {
+    color: #38bdf8;
+    font-size: 1.1rem;
+    font-weight: 700;
 }
 
-/* TOTAL DEL PRESUPUESTO */
+/* CONTROLES DEL PRODUCTO */
 
-.presupuesto-total {
-    background: var(--color-primary);
-    color: var(--color-white);
-    padding: 25px;
-    border-radius: var(--radius);
-    margin-top: 30px;
-    text-align: right;
+.presupuesto-controles {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding-left: 20px;
+    border-left: 1px solid #334155;
 }
 
-.presupuesto-total h2 {
-    color: var(--color-white);
-    margin-bottom: 10px;
+.cantidad-etiqueta {
+    color: #94a3b8;
+    font-size: .8rem;
 }
-
-.presupuesto-total p {
-    color: var(--color-accent);
-    font-size: 28px;
-    font-weight: bold;
-}
-
-/* CONTROLES DE CANTIDAD */
 
 .cantidad-controles {
     display: flex;
     align-items: center;
-    gap: 15px;
-    margin: 18px 0;
+    justify-content: center;
+    gap: 6px;
 }
 
-/* PRODUCTOS VACÍOS */
+.presupuesto-cantidad-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 6px;
+    color: #fff;
+    font-size: 1.2rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: filter .2s;
+}
 
-#presupuestoVacio {
-    background: var(--color-surface);
-    padding: 25px;
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius);
-    color: var(--color-muted);
+.presupuesto-menos {
+    background: #dc2626;
+}
+
+.presupuesto-mas {
+    background: #16a34a;
+}
+
+.presupuesto-cantidad-btn:hover:not(:disabled) {
+    filter: brightness(1.2);
+}
+
+.presupuesto-cantidad-btn:disabled {
+    opacity: .35;
+    cursor: not-allowed;
+}
+
+.presupuesto-cantidad {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+    height: 34px;
+    padding: 0 5px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 6px;
+    color: #f8fafc;
+    font-weight: 700;
+}
+
+.presupuesto-stock {
+    color: #94a3b8;
+    font-size: .7rem;
+}
+
+/* SUBTOTAL */
+
+.presupuesto-subtotal {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    margin: 3px 0;
+}
+
+.presupuesto-subtotal span {
+    color: #94a3b8;
+    font-size: .75rem;
+}
+
+.presupuesto-subtotal strong {
+    color: #f8fafc;
+    font-size: 1.1rem;
+}
+
+/* ELIMINAR PRODUCTO */
+
+.presupuesto-eliminar {
+    background: transparent;
+    border: 1px solid #dc2626;
+    color: #f87171;
+    border-radius: 6px;
+    padding: 7px 12px;
+    font-size: .75rem;
+    cursor: pointer;
+    transition: background .2s, color .2s;
+}
+
+.presupuesto-eliminar:hover {
+    background: #dc2626;
+    color: #fff;
+}
+
+/* RESUMEN DEL PRESUPUESTO */
+
+.presupuesto-total {
+    background: #111827;
+    border: 1px solid #334155;
+    border-top: 3px solid #38bdf8;
+    border-radius: 12px;
+    padding: 28px;
+    margin-top: 30px;
+}
+
+.resumen-encabezado {
+    margin-bottom: 20px;
+}
+
+.resumen-detalles {
+    display: grid;
+    gap: 12px;
+}
+
+.resumen-fila {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    color: #94a3b8;
+    font-size: .95rem;
+}
+
+.resumen-fila strong {
+    color: #f8fafc;
+}
+
+.resumen-importe {
+    border-top: 1px solid #334155;
+    margin-top: 5px;
+    padding-top: 20px;
+}
+
+.resumen-importe span {
+    color: #f8fafc;
+    font-weight: 600;
+}
+
+.resumen-importe strong {
+    color: #38bdf8;
+    font-size: 2rem;
+    overflow-wrap: anywhere;
+}
+
+.presupuesto-aclaracion {
+    color: #94a3b8;
+    font-size: .8rem;
+    line-height: 1.5;
+    margin: 20px 0;
+}
+
+/* BOTONES PRINCIPALES */
+
+.presupuesto-acciones {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.presupuesto-btn,
+.volver-catalogo {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 7px;
+    padding: 11px 20px;
+    font-size: .85rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .2s, color .2s;
+}
+
+.presupuesto-btn {
+    background: #38bdf8;
+    color: #0f172a;
+    border: 1px solid #38bdf8;
+}
+
+.presupuesto-btn:hover {
+    background: #7dd3fc;
+    color: #0f172a;
+}
+
+.presupuesto-btn:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+.volver-catalogo {
+    background: transparent;
+    border: 1px solid #475569;
+    color: #cbd5e1;
+}
+
+.volver-catalogo:hover {
+    border-color: #38bdf8;
+    color: #38bdf8;
+}
+
+.presupuesto-main button:focus-visible,
+.presupuesto-main a:focus-visible {
+    outline: 2px solid #38bdf8;
+    outline-offset: 3px;
+}
+
+/* PRESUPUESTO VACÍO */
+
+.presupuesto-vacio {
+    background: #1e293b;
+    border: 1px dashed #475569;
+    border-radius: 12px;
+    padding: 50px 20px;
     text-align: center;
 }
 
-/* RESPONSIVE */
+.vacio-icono {
+    font-size: 3rem;
+    margin-bottom: 15px;
+}
 
-@media (max-width: 550px) {
+.presupuesto-vacio h3 {
+    color: #f8fafc;
+    margin-bottom: 10px;
+}
+
+.presupuesto-vacio p {
+    color: #94a3b8;
+    font-size: .9rem;
+    margin-bottom: 20px;
+}
+
+#presupuestoEstado {
+    color: #f87171;
+    font-size: .85rem;
+    margin-top: 12px;
+}
+
+/* ==========================================
+   RESPONSIVE - TABLETS
+========================================== */
+
+@media (max-width: 850px) {
+
+    .presupuesto-producto {
+        grid-template-columns: 120px minmax(0, 1fr) 155px;
+        gap: 15px;
+        padding: 15px;
+    }
+
+    .presupuesto-imagen {
+        height: 130px;
+    }
+
+    .presupuesto-controles {
+        padding-left: 12px;
+    }
+}
+
+/* ==========================================
+   RESPONSIVE - CELULARES
+========================================== */
+
+@media (max-width: 650px) {
+
     .presupuesto-section {
-        margin: 25px auto;
-        padding: 0 15px;
+        padding: 25px 12px 40px;
+    }
+
+    .presupuesto-encabezado {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .presupuesto-encabezado h2,
+    .resumen-encabezado h2 {
+        font-size: 1.3rem;
     }
 
     .presupuesto-producto {
-        padding: 20px;
+        grid-template-columns: 95px minmax(0, 1fr);
+        gap: 12px;
+        padding: 12px;
+    }
+
+    .presupuesto-imagen {
+        height: 110px;
+    }
+
+    .presupuesto-info h3 {
+        font-size: 1rem;
+    }
+
+    .presupuesto-info p {
+        font-size: .75rem;
+    }
+
+    .presupuesto-controles {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        justify-items: center;
+        gap: 8px;
+        border-left: none;
+        border-top: 1px solid #334155;
+        padding: 12px 0 0;
+    }
+
+    .cantidad-etiqueta {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .cantidad-controles {
+        grid-column: 1;
+        grid-row: 2;
+    }
+
+    .presupuesto-stock {
+        grid-column: 1;
+        grid-row: 3;
+    }
+
+    .presupuesto-subtotal {
+        grid-column: 2;
+        grid-row: 1 / 3;
+    }
+
+    .presupuesto-eliminar {
+        grid-column: 2;
+        grid-row: 3;
     }
 
     .presupuesto-total {
-        padding: 20px;
+        padding: 18px;
+        margin-top: 22px;
     }
 
-    .presupuesto-total p {
-        font-size: 24px;
+    .resumen-fila {
+        font-size: .85rem;
+    }
+
+    .resumen-importe strong {
+        font-size: 1.5rem;
+    }
+
+    .presupuesto-acciones {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .presupuesto-acciones a,
+    .presupuesto-acciones button {
+        width: 100%;
     }
 }

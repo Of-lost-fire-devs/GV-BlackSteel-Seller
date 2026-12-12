@@ -1,24 +1,17 @@
-
 <!DOCTYPE html>
 <html lang="es">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Contacto | BlackSteel Seller</title>
 
-    <!-- Estilos generales -->
     <link rel="stylesheet" href="/css/base/variables.css">
     <link rel="stylesheet" href="/css/base/global.css">
-
-    <!-- Componentes compartidos -->
     <link rel="stylesheet" href="/css/components/header.css">
     <link rel="stylesheet" href="/css/components/footer.css">
     <link rel="stylesheet" href="/css/components/buttons.css">
     <link rel="stylesheet" href="/css/components/page-heading.css">
-
-    <!-- Estilos de contacto -->
     <link rel="stylesheet" href="/css/pages/contacto.css">
 </head>
 
@@ -26,122 +19,158 @@
 
     <%- include('../partials/header') %>
 
-    <main>
+    <%
+        const cliente = typeof usuario !== 'undefined' ? usuario : null;
+        const registrado = Boolean(cliente && cliente.id);
+    %>
 
-        <!-- ENCABEZADO -->
+    <main class="contacto-main">
+
         <section class="page-heading">
             <div class="page-heading-content">
                 <h2>Contactanos</h2>
-                <p>Estamos para ayudarte con tus consultas sobre repuestos y presupuestos.</p>
+                <p>Estamos para ayudarte con tus solicitudes de presupuesto.</p>
             </div>
         </section>
 
-        <!-- CONTENIDO DE CONTACTO -->
         <section class="contacto-section">
-
             <div class="contacto-container">
 
-                <!-- INFORMACIÓN -->
+                <!-- CONTACTO DIRECTO -->
                 <article class="contacto-info">
+                    <span class="contacto-etiqueta">BLACKSTEEL SELLER</span>
+                    <h2>Contacto directo</h2>
 
-                    <h2>Información de contacto</h2>
+                    <div class="contacto-acceso">
 
-                    <p>
-                        ¿Tenés alguna consulta? ¿Necesitás información sobre
-                        un repuesto? Comunicate con nosotros.
-                    </p>
+                        <% if (!registrado) { %>
 
-                    <div class="contacto-dato">
-                        <span class="contacto-icono">✉</span>
-                        <div>
-                            <h3>Correo electrónico</h3>
-                            <p>Próximamente disponible</p>
-                        </div>
+                            <div class="contacto-icono">🔒</div>
+
+                            <h3>Acceso exclusivo para clientes registrados</h3>
+
+                            <p>Para acceder al contacto directo por WhatsApp,
+                                debés iniciar sesión o registrarte.</p>
+
+                            <a href="/login" class="boton-contacto">
+                                Iniciar sesión
+                            </a>
+
+                            <a href="/registro" class="boton-secundario">
+                                Crear una cuenta
+                            </a>
+
+                        <% } else { %>
+
+                            <div class="contacto-icono whatsapp-icono">💬</div>
+
+                            <h3>Contactanos por WhatsApp</h3>
+
+                            <p>Enviá directamente tu presupuesto a nuestro equipo.</p>
+
+                            <button type="button" id="enviarWhatsapp"
+                                class="boton-contacto boton-whatsapp">
+                                Enviar presupuesto por WhatsApp
+                            </button>
+
+                        <% } %>
+
                     </div>
-
-                    <div class="contacto-dato">
-                        <span class="contacto-icono">☎</span>
-                        <div>
-                            <h3>Teléfono</h3>
-                            <p>Próximamente disponible</p>
-                        </div>
-                    </div>
-
-                    <div class="contacto-dato">
-                        <span class="contacto-icono">⌖</span>
-                        <div>
-                            <h3>Ubicación</h3>
-                            <p>Próximamente disponible</p>
-                        </div>
-                    </div>
-
                 </article>
 
-                <!-- FORMULARIO -->
+                <!-- SOLICITUD DE PRESUPUESTO -->
                 <article class="contacto-formulario">
+                    <span class="contacto-etiqueta">TU SOLICITUD</span>
+                    <h2>Solicitud de presupuesto</h2>
 
-                    <h2>Envianos tu consulta</h2>
+                    <form id="contactoForm" data-registrado="<%= registrado %>">
 
-                    <form id="contactoForm">
+                        <% if (!registrado) { %>
 
-                        <div class="campo-contacto">
-                            <label for="nombre">Nombre completo</label>
-                            <input
-                                type="text"
-                                id="nombre"
-                                name="nombre"
-                                placeholder="Ingresá tu nombre"
-                                required
-                            >
+                            <div class="campo-contacto">
+                                <label for="nombre">Nombre completo</label>
+                                <input type="text" id="nombre" name="nombre"
+                                    placeholder="Ingresá tu nombre"
+                                    autocomplete="name" maxlength="100" required>
+                            </div>
+
+                            <div class="campo-contacto">
+                                <label for="email">Correo electrónico</label>
+                                <input type="email" id="email" name="email"
+                                    placeholder="ejemplo@correo.com"
+                                    autocomplete="email" maxlength="254" required>
+                            </div>
+
+                            <div class="campo-contacto">
+                                <label for="telefono">Teléfono (opcional)</label>
+                                <input type="tel" id="telefono" name="telefono"
+                                    placeholder="Ingresá tu teléfono"
+                                    autocomplete="tel" maxlength="30">
+                            </div>
+
+                        <% } else { %>
+
+                            <div class="contacto-usuario">
+                                <span>✓ Sesión iniciada</span>
+                                <h3><%= cliente.nombre %></h3>
+                                <p>Utilizaremos los datos de tu cuenta.</p>
+                            </div>
+
+                        <% } %>
+
+                        <section id="presupuestoAdjunto" class="contacto-presupuesto" hidden>
+
+                            <span class="contacto-etiqueta">PRESUPUESTO ADJUNTO</span>
+
+                            <div id="contactoProductos"></div>
+
+                            <div class="contacto-total">
+                                <span>Total estimado</span>
+                                <strong id="contactoTotal">$ 0</strong>
+                            </div>
+
+                            <p id="contactoCantidad"></p>
+
+                            <a href="/presupuesto" class="boton-secundario">
+                                Editar presupuesto
+                            </a>
+
+                        </section>
+
+                        <div id="contactoSinPresupuesto" class="contacto-aviso">
+                            <p>No tenés productos seleccionados.</p>
+
+                            <a href="/catalogo" class="boton-secundario">
+                                Explorar catálogo
+                            </a>
                         </div>
 
                         <div class="campo-contacto">
-                            <label for="email">Correo electrónico</label>
-                            <input
-                                type="email"
-                                id="email"
-                                name="email"
-                                placeholder="ejemplo@correo.com"
-                                required
-                            >
+                            <label for="mensaje">Observaciones (opcional)</label>
+
+                            <textarea id="mensaje" name="mensaje"
+                                placeholder="Agregá alguna aclaración si lo necesitás..."
+                                maxlength="2000"></textarea>
                         </div>
 
-                        <div class="campo-contacto">
-                            <label for="asunto">Asunto</label>
-                            <input
-                                type="text"
-                                id="asunto"
-                                name="asunto"
-                                placeholder="Motivo de tu consulta"
-                                required
-                            >
-                        </div>
-
-                        <div class="campo-contacto">
-                            <label for="mensaje">Mensaje</label>
-                            <textarea
-                                id="mensaje"
-                                name="mensaje"
-                                placeholder="Escribí tu consulta..."
-                                required
-                            ></textarea>
-                        </div>
-
-                        <button type="submit" class="boton-contacto">
-                            Enviar consulta
+                        <button type="submit" id="enviarSolicitud"
+                            class="boton-contacto" disabled>
+                            Enviar presupuesto →
                         </button>
 
-                    </form>
+                        <p id="contactoEstado" role="status"></p>
 
+                    </form>
                 </article>
 
             </div>
-
         </section>
 
     </main>
 
     <%- include('../partials/footer') %>
+
+    <script src="/js/contacto.js"></script>
 
 </body>
 </html>
