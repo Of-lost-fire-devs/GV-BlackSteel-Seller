@@ -11,6 +11,9 @@ const { cargarUsuario } = require('./middlewares/auth.middleware');
 const app = express();
 const PORT = Number(process.env.PORT) || 3001;
 
+const proxyHops = Number(process.env.TRUST_PROXY_HOPS);
+if (Number.isInteger(proxyHops) && proxyHops > 0) app.set('trust proxy', proxyHops);
+
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
 
@@ -60,4 +63,5 @@ async function iniciarServidor() {
     }
 }
 
-iniciarServidor();
+if (require.main === module) iniciarServidor();
+module.exports = app;

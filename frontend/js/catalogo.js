@@ -893,7 +893,6 @@ document.addEventListener('DOMContentLoaded', () => {
     irPresupuesto.addEventListener('click', () => {
 
         if (seleccion.length > 0) {
-            guardarSeleccion();
             window.location.href = '/presupuesto';
         }
     });
