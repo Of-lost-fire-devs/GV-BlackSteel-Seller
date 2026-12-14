@@ -1,9 +1,9 @@
-
 <header>
     <div class="menu-container">
 
         <div class="brand">
-            <h1>BlackSteel </h1> <span class="subtitle"> Seller</span>
+            <h1>BlackSteel </h1>
+            <span class="subtitle"> Seller</span>
         </div>
 
         <nav>
@@ -12,7 +12,30 @@
                 <li><a href="/catalogo">Catálogo</a></li>
                 <li><a href="/presupuesto">Presupuestos</a></li>
                 <li><a href="/contacto">Contacto</a></li>
-                <li><a href="/login" class="login-button">Login</a></li>
+
+                <% if (usuario) { %>
+
+                    <li class="menu-usuario">
+                        <span>👤 <%= usuario.usuario %></span>
+                    </li>
+
+                    <li>
+                        <form action="/logout" method="POST">
+                            <input type="hidden" name="_csrf" value="<%= csrf %>">
+
+                            <button type="submit" class="login-button">
+                                Cerrar sesión
+                            </button>
+                        </form>
+                    </li>
+
+                <% } else { %>
+
+                    <li>
+                        <a href="/login" class="login-button">Login</a>
+                    </li>
+
+                <% } %>
             </ul>
         </nav>
 

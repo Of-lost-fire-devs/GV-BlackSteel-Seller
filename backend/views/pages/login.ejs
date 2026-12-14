@@ -1,23 +1,16 @@
-
 <!DOCTYPE html>
 <html lang="es">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi cuenta | BlackSteel Seller</title>
 
-    <title>Iniciar sesión | BlackSteel Seller</title>
-
-    <!-- Estilos generales -->
     <link rel="stylesheet" href="/css/base/variables.css">
     <link rel="stylesheet" href="/css/base/global.css">
-
-    <!-- Componentes compartidos -->
     <link rel="stylesheet" href="/css/components/header.css">
     <link rel="stylesheet" href="/css/components/footer.css">
     <link rel="stylesheet" href="/css/components/buttons.css">
-
-    <!-- Estilos del login -->
     <link rel="stylesheet" href="/css/pages/login.css">
 </head>
 
@@ -25,184 +18,167 @@
 
     <%- include('../partials/header') %>
 
+    <%
+        const campo = (nombre, label, tipo, placeholder, requerido = true) => {
+    %>
+
+        <div class="input-contenedor">
+            <label for="<%= nombre %>"><%= label %></label>
+
+            <div class="input-grupo">
+                <input id="<%= nombre %>"
+                    name="<%= nombre %>"
+                    type="<%= tipo %>"
+                    placeholder="<%= placeholder %>"
+                    <%= requerido ? 'required' : '' %>
+                    <%= tipo === 'password' ? 'minlength=8' : '' %>>
+
+                <% if (tipo === 'password') { %>
+                    <button type="button" class="ver-password"
+                        aria-label="Mostrar contraseña">Ver</button>
+                <% } %>
+            </div>
+        </div>
+
+    <% }; %>
+
     <main class="login-section">
 
-        <div class="login-container">
-            <a href="/" class="cerrar-login" aria-label="Volver al inicio">
-    &times;
-</a>
+        <div class="login-container" data-vista="<%= vista %>">
 
-            <!-- INICIAR SESIÓN -->
-            <section class="form-contenedor login" id="formLogin">
+            <a href="/" class="cerrar-login"
+                aria-label="Volver al inicio">&times;</a>
 
-                <h2>Iniciar sesión</h2>
+            <span class="login-etiqueta">BLACKSTEEL SELLER</span>
+
+            <% if (error) { %>
+                <p class="login-error" role="alert"><%= error %></p>
+            <% } %>
+
+            <!-- LOGIN -->
+
+            <section data-panel="login"
+                <%= vista !== 'login' ? 'hidden' : '' %>>
+
+                <div class="login-icono">🔒</div>
+
+                <h2>Bienvenido de nuevo</h2>
+
                 <p class="login-descripcion">
-                    Ingresá tus datos para acceder a BlackSteel Seller.
+                    Ingresá a tu cuenta y gestioná tus presupuestos.
                 </p>
 
-                <form id="loginForm">
+                <form action="/login" method="POST">
 
-                    <div class="input-contenedor">
-                        <label for="nombreUsuario">Nombre de usuario</label>
-                        <input
-                            type="text"
-                            id="nombreUsuario"
-                            name="nombreUsuario"
-                            placeholder="Ingresá tu usuario"
-                            required
-                        >
-                    </div>
+                    <input type="hidden" name="_csrf" value="<%= csrf %>">
 
-                    <div class="input-contenedor">
-                        <label for="password">Contraseña</label>
-                        <input
-                            type="password"
-                            id="password"
-                            name="password"
-                            placeholder="Ingresá tu contraseña"
-                            required
-                        >
-                    </div>
+                    <% campo('identificador', 'Usuario o correo electrónico',
+                        'text', 'Ingresá tu usuario o correo'); %>
 
-                    <div class="aviso-recordar">
-                        <label>
-                            <input type="checkbox" name="recordar">
-                            Recordar mi usuario
-                        </label>
+                    <% campo('password', 'Contraseña',
+                        'password', 'Ingresá tu contraseña'); %>
 
-                        <button type="button" class="link-formulario" data-form="recuperacion">
-                            ¿Olvidaste tu contraseña?
-                        </button>
-                    </div>
-
-                    <button type="submit" class="boton-inicio">
-                        Iniciar sesión
+                    <button type="button" class="link-formulario recuperar"
+                        data-form="recuperacion">
+                        ¿Olvidaste tu contraseña?
                     </button>
 
-                    <div class="registro">
-                        <p>
-                            ¿No tenés una cuenta?
-                            <button type="button" class="link-formulario" data-form="registro">
-                                Registrate
-                            </button>
-                        </p>
-                    </div>
+                    <button type="submit" class="boton-inicio">
+                        Iniciar sesión →
+                    </button>
 
                 </form>
+
+                <div class="login-alternativa">
+                    <p>¿Todavía no tenés una cuenta?</p>
+
+                    <button type="button" class="boton-alternativo"
+                        data-form="registro">
+                        Crear una cuenta
+                    </button>
+                </div>
+
             </section>
 
             <!-- REGISTRO -->
-            <section class="form-contenedor registro-form" id="formRegistro" hidden>
+
+            <section data-panel="registro"
+                <%= vista !== 'registro' ? 'hidden' : '' %>>
+
+                <div class="login-icono">👤</div>
 
                 <h2>Crear una cuenta</h2>
+
                 <p class="login-descripcion">
-                    Completá tus datos para registrarte.
+                    Registrate y accedé a todos nuestros servicios.
                 </p>
 
-                <form id="registroForm">
+                <form action="/registro" method="POST">
 
-                    <div class="input-contenedor">
-                        <label for="nuevoUsuario">Nombre de usuario</label>
-                        <input
-                            type="text"
-                            id="nuevoUsuario"
-                            name="nuevoUsuario"
-                            placeholder="Elegí un usuario"
-                            required
-                        >
-                    </div>
+                    <input type="hidden" name="_csrf" value="<%= csrf %>">
 
-                    <div class="input-contenedor">
-                        <label for="emailRegistro">Correo electrónico</label>
-                        <input
-                            type="email"
-                            id="emailRegistro"
-                            name="emailRegistro"
-                            placeholder="ejemplo@correo.com"
-                            required
-                        >
-                    </div>
+                    <% campo('nombre', 'Nombre completo',
+                        'text', 'Ingresá tu nombre'); %>
+
+                    <% campo('usuario', 'Nombre de usuario',
+                        'text', 'Elegí un usuario'); %>
+
+                    <% campo('email', 'Correo electrónico',
+                        'email', 'ejemplo@correo.com'); %>
+
+                    <% campo('telefono', 'Teléfono (opcional)',
+                        'tel', 'Ingresá tu teléfono', false); %>
 
                     <div class="input-contenedor">
                         <label for="passwordRegistro">Contraseña</label>
-                        <input
-                            type="password"
-                            id="passwordRegistro"
-                            name="passwordRegistro"
-                            placeholder="Creá una contraseña"
-                            required
-                        >
+
+                        <div class="input-grupo">
+                            <input type="password" id="passwordRegistro"
+                                name="password" minlength="8"
+                                placeholder="Mínimo 8 caracteres" required>
+
+                            <button type="button" class="ver-password"
+                                aria-label="Mostrar contraseña">Ver</button>
+                        </div>
                     </div>
 
-                    <div class="aviso-recordar">
-                        <label>
-                            <input type="checkbox" required>
-                            Acepto los términos y condiciones.
-                        </label>
-                    </div>
+                    <% campo('confirmarPassword', 'Confirmar contraseña',
+                        'password', 'Repetí tu contraseña'); %>
 
                     <button type="submit" class="boton-inicio">
-                        Crear cuenta
+                        Crear cuenta →
                     </button>
 
-                    <div class="registro">
-                        <p>
-                            ¿Ya tenés una cuenta?
-                            <button type="button" class="link-formulario" data-form="login">
-                                Iniciar sesión
-                            </button>
-                        </p>
-                    </div>
-
                 </form>
+
+                <div class="login-alternativa">
+                    <p>¿Ya tenés una cuenta?</p>
+
+                    <button type="button" class="boton-alternativo"
+                        data-form="login">
+                        Iniciar sesión
+                    </button>
+                </div>
+
             </section>
 
             <!-- RECUPERACIÓN -->
-            <section class="form-contenedor recuperacion" id="formRecuperacion" hidden>
+
+            <section data-panel="recuperacion" hidden>
+
+                <div class="login-icono">🔑</div>
 
                 <h2>Recuperar contraseña</h2>
+
                 <p class="login-descripcion">
-                    Ingresá tus datos para solicitar la recuperación de tu cuenta.
+                    La recuperación por correo todavía no está habilitada.
                 </p>
 
-                <form id="recuperacionForm">
+                <button type="button" class="boton-alternativo"
+                    data-form="login">
+                    Volver a iniciar sesión
+                </button>
 
-                    <div class="input-contenedor">
-                        <label for="usuarioRecuperacion">Nombre de usuario</label>
-                        <input
-                            type="text"
-                            id="usuarioRecuperacion"
-                            name="usuarioRecuperacion"
-                            placeholder="Ingresá tu usuario"
-                            required
-                        >
-                    </div>
-
-                    <div class="input-contenedor">
-                        <label for="emailRecuperacion">Correo electrónico</label>
-                        <input
-                            type="email"
-                            id="emailRecuperacion"
-                            name="emailRecuperacion"
-                            placeholder="Ingresá tu correo"
-                            required
-                        >
-                    </div>
-
-                    <button type="submit" class="boton-inicio">
-                        Solicitar recuperación
-                    </button>
-
-                    <div class="registro">
-                        <p>
-                            ¿Recordaste tu contraseña?
-                            <button type="button" class="link-formulario" data-form="login">
-                                Volver al inicio
-                            </button>
-                        </p>
-                    </div>
-
-                </form>
             </section>
 
         </div>

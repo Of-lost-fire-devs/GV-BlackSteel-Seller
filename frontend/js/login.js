@@ -1,27 +1,26 @@
+const contenedor = document.querySelector('.login-container');
 
-// FORMULARIOS DE BLACKSTEEL SELLER
+contenedor.addEventListener('click', e => {
+    const boton = e.target.closest('button');
 
-const formularios = {
-    login: document.getElementById("formLogin"),
-    registro: document.getElementById("formRegistro"),
-    recuperacion: document.getElementById("formRecuperacion")
-};
+    if (!boton) return;
 
-// Cambiar entre los formularios
-document.querySelectorAll(".link-formulario").forEach((boton) => {
-
-    boton.addEventListener("click", () => {
-
-        const formularioSeleccionado = boton.dataset.form;
-
-        Object.values(formularios).forEach((formulario) => {
-            formulario.hidden = true;
+    if (boton.dataset.form) {
+        contenedor.querySelectorAll('[data-panel]').forEach(panel => {
+            panel.hidden = panel.dataset.panel !== boton.dataset.form;
         });
 
-        if (formularios[formularioSeleccionado]) {
-            formularios[formularioSeleccionado].hidden = false;
-        }
+        contenedor.querySelector('.login-error')?.remove();
+    }
 
-    });
+    if (boton.classList.contains('ver-password')) {
+        const input = boton.previousElementSibling;
+        const mostrar = input.type === 'password';
 
+        input.type = mostrar ? 'text' : 'password';
+        boton.textContent = mostrar ? 'Ocultar' : 'Ver';
+
+        boton.setAttribute('aria-label',
+            mostrar ? 'Ocultar contraseña' : 'Mostrar contraseña');
+    }
 });

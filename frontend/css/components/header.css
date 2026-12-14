@@ -124,3 +124,30 @@ nav {
         gap: 15px;
     }
 }
+
+/* USUARIO Y AUTENTICACIÓN */
+
+.menu-usuario {
+    color: #38bdf8;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.menu form {
+    margin: 0;
+}
+
+.menu button.login-button {
+    font: inherit;
+    border: 1px solid #38bdf8;
+    border-radius: 8px;
+    background: transparent;
+    color: #38bdf8;
+    padding: 8px 14px;
+    cursor: pointer;
+    transition: background .2s ease;
+}
+
+.menu button.login-button:hover {
+    background: #38bdf815;
+}

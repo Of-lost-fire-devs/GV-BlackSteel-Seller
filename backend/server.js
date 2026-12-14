@@ -1,26 +1,63 @@
 const express = require('express');
 const path = require('path');
+const session = require('express-session');
+const db = require('./config/database');
+const PgStore = require('connect-pg-simple')(session);
+
+const pageRoutes = require('./routes/page.routes');
+const authRoutes = require('./routes/auth.routes');
+const { cargarUsuario } = require('./middlewares/auth.middleware');
 
 const app = express();
-const PORT = 3001;
+const PORT = Number(process.env.PORT) || 3001;
 
-// Importar rutas
-const pageRoutes = require('./routes/page.routes');
-
-// Configuración EJS
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
 
-// Middlewares
 app.use(express.json());
+app.use(express.urlencoded({ extended: false }));
 app.use(express.static(path.join(__dirname, '../frontend'), {
     index: false
 }));
 
-// Rutas
+app.use(session({
+    name: 'blacksteel.sid',
+    store: new PgStore({
+        pool: db,
+        createTableIfMissing: true
+    }),
+    secret: process.env.SESSION_SECRET,
+    resave: false,
+    saveUninitialized: false,
+    cookie: {
+        httpOnly: true,
+        sameSite: 'lax',
+        secure: process.env.NODE_ENV === 'production',
+        maxAge: 24 * 60 * 60 * 1000
+    }
+}));
+
+app.use(cargarUsuario);
+app.use('/', authRoutes);
 app.use('/', pageRoutes);
 
-// Iniciar servidor
-app.listen(PORT, () => {
-    console.log(`BlackSteel Seller funcionando en http://localhost:${PORT}`);
-});
+async function iniciarServidor() {
+    try {
+        if (!process.env.SESSION_SECRET)
+            throw new Error('Falta SESSION_SECRET en .env');
+
+        await db.query('SELECT 1');
+
+        console.log('PostgreSQL conectado correctamente');
+
+        app.listen(PORT, () => {
+            console.log(`BlackSteel Seller funcionando en http://localhost:${PORT}`);
+        });
+    } catch (error) {
+        console.error('Error al iniciar:', error.message);
+        await db.end();
+        process.exit(1);
+    }
+}
+
+iniciarServidor();

@@ -1,14 +1,10 @@
-const express = require('express');
-const router = express.Router();
+const router = require('express').Router();
+const pages = require('../controllers/page.controller');
 
-const pageController = require('../controllers/page.controller');
-
-// Rutas de navegación
-router.get('/', pageController.inicio);
-router.get('/catalogo', pageController.catalogo);
-router.get('/presupuesto', pageController.presupuesto);
-router.get('/contacto', pageController.contacto);
-router.get('/login', pageController.login);
-router.get('/servicios', pageController.servicios);
+router.get('/', pages.inicio);
+router.get('/catalogo', pages.catalogo);
+router.get('/presupuesto', pages.presupuesto);
+router.get('/contacto', pages.contacto);
+router.get('/servicios', pages.servicios);
 
 module.exports = router;
