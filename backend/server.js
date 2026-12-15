@@ -6,6 +6,9 @@ const PgStore = require('connect-pg-simple')(session);
 
 const pageRoutes = require('./routes/page.routes');
 const authRoutes = require('./routes/auth.routes');
+const adminRoutes = require('./routes/admin.routes');
+const clientRoutes = require('./routes/client.routes');
+
 const { cargarUsuario } = require('./middlewares/auth.middleware');
 
 const app = express();
@@ -19,6 +22,7 @@ app.set('views', path.join(__dirname, 'views'));
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
+
 app.use(express.static(path.join(__dirname, '../frontend'), {
     index: false
 }));
@@ -40,7 +44,18 @@ app.use(session({
     }
 }));
 
+app.get('/prueba-servidor', (req, res) => {
+    res.send('Servidor actualizado correctamente');
+});
+
 app.use(cargarUsuario);
+
+app.use(['/admin', '/mi-cuenta'], (req, res, next) => {
+    res.set('Cache-Control', 'no-store');
+    next();
+});
+app.use('/admin', adminRoutes);
+app.use('/mi-cuenta', clientRoutes);
 app.use('/', authRoutes);
 app.use('/', pageRoutes);
 
@@ -56,6 +71,7 @@ async function iniciarServidor() {
         app.listen(PORT, () => {
             console.log(`BlackSteel Seller funcionando en http://localhost:${PORT}`);
         });
+
     } catch (error) {
         console.error('Error al iniciar:', error.message);
         await db.end();

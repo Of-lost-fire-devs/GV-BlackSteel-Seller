@@ -436,7 +436,7 @@ document.addEventListener('DOMContentLoaded', () => {
         `/imgs/productos/${producto.codigo}.jpg`,
 
     descripcion: producto.descripcion ||
-        `Repuesto de ${producto.categoria}. Compatible con ${producto.vehiculoMarca} ${producto.modelo}, años ${producto.desde} a ${producto.hasta}.`
+        `Repuesto de ${producto.categoria}. Coincidencia por modelo y año: ${producto.vehiculoMarca} ${producto.modelo}, años ${producto.desde} a ${producto.hasta}. Compatibilidad a confirmar por el comercio.`
 });
 
             // Los seleccionados aparecen primero.
@@ -827,7 +827,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 `Repuesto de la categoría ${producto.categoria}.`;
 
             document.getElementById('modalCompatibilidad').textContent =
-                `Compatible con ${producto.vehiculoMarca} ${producto.modelo}, años ${producto.desde} a ${producto.hasta}.`;
+                `Coincidencia por modelo y año: ${producto.vehiculoMarca} ${producto.modelo}, años ${producto.desde} a ${producto.hasta}. Compatibilidad a confirmar por el comercio.`;
 
             document.getElementById('modalStock').textContent =
                 `Stock de muestra: ${producto.stock} unidades.`;
