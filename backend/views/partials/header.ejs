@@ -8,6 +8,7 @@
 
         <nav>
             <ul class="menu">
+
                 <li><a href="/">Inicio</a></li>
                 <li><a href="/catalogo">Catálogo</a></li>
                 <li><a href="/presupuesto">Presupuestos</a></li>
@@ -15,17 +16,40 @@
 
                 <% if (usuario) { %>
 
+                    <% const admin = usuario.rol === 'admin'; %>
+
                     <li class="menu-usuario">
-                        <span>👤 <%= usuario.usuario %></span>
+
+                        <a href="<%= admin ? '/admin' : '/mi-cuenta' %>"
+                           class="menu-panel">
+
+                            <span class="menu-panel-icono">
+                                <%= admin ? '🛡️' : '👤' %>
+                            </span>
+
+                            <span class="menu-panel-datos">
+
+                                <strong><%= usuario.usuario %></strong>
+
+                                <small>
+                                    <%= admin ? 'Panel administrativo' : 'Mi cuenta' %>
+                                </small>
+
+                            </span>
+
+                        </a>
+
                     </li>
 
                     <li>
                         <form action="/logout" method="POST">
+
                             <input type="hidden" name="_csrf" value="<%= csrf %>">
 
                             <button type="submit" class="login-button">
                                 Cerrar sesión
                             </button>
+
                         </form>
                     </li>
 
@@ -36,6 +60,7 @@
                     </li>
 
                 <% } %>
+
             </ul>
         </nav>
 

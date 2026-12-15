@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mi cuenta | BlackSteel Seller</title>
+
+    <link rel="stylesheet" href="/css/pages/dashboard.css">
+</head>
+
+<body class="panel-body">
+
+    <%- include('../partials/panel-sidebar') %>
+
+    <main class="panel-main">
+
+        <%- include('../partials/panel-topbar') %>
+
+        <div class="panel-contenido">
+
+            <div class="panel-titulo">
+                <h1>¡Hola, <%= usuario.nombre %>!</h1>
+                <p>Gestioná tus presupuestos, vehículos y servicios desde tu cuenta.</p>
+            </div>
+
+            <%- include('../partials/panel-stats') %>
+
+            <section class="panel-seccion">
+
+                <div class="panel-seccion-titulo">
+                    <h2>Mis últimos presupuestos</h2>
+                    <p>Consultá el estado de tus solicitudes.</p>
+                </div>
+
+                <% if (solicitudes.length) { %>
+
+                    <div class="panel-tabla-contenedor">
+
+                        <table class="panel-tabla">
+
+                            <thead>
+                                <tr>
+                                    <th>Presupuesto</th>
+                                    <th>Fecha</th>
+                                    <th>Estado</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                <% solicitudes.forEach(s => { %>
+
+                                    <tr>
+                                        <td>#<%= String(s.id).padStart(4, '0') %></td>
+                                        <td><%= new Date(s.creado_en).toLocaleDateString('es-AR', { timeZone: 'America/Argentina/Buenos_Aires' }) %></td>
+                                        <td>
+                                            <span class="panel-estado <%= s.estado_codigo %>">
+                                                <%= s.estado %>
+                                            </span>
+                                        </td>
+                                    </tr>
+
+                                <% }); %>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                <% } else { %>
+
+                    <div class="panel-vacio">
+
+                        <span class="panel-vacio-icono">📋</span>
+
+                        <h3>Todavía no solicitaste presupuestos</h3>
+
+                        <p>Explorá nuestro catálogo y encontrá los repuestos que necesitás.</p>
+
+                        <a href="/catalogo" class="panel-boton">
+                            Explorar catálogo →
+                        </a>
+
+                    </div>
+
+                <% } %>
+
+            </section>
+
+            <div class="panel-columnas">
+
+                <section class="panel-seccion">
+
+                    <div class="panel-seccion-titulo">
+                        <h2>Mi garaje</h2>
+                        <p>Todos tus vehículos en un solo lugar.</p>
+                    </div>
+
+                    <div class="panel-vacio">
+                        <span class="panel-vacio-icono">🚗</span>
+                        <h3>Próximamente</h3>
+                        <p>Podrás registrar tus motos, autos, camionetas y camiones.</p>
+                    </div>
+
+                </section>
+
+                <section class="panel-seccion">
+
+                    <div class="panel-seccion-titulo">
+                        <h2>Última reparación</h2>
+                        <p>Historial de servicios de tus vehículos.</p>
+                    </div>
+
+                    <div class="panel-vacio">
+                        <span class="panel-vacio-icono">🔧</span>
+                        <h3>Próximamente</h3>
+                        <p>Consultá las reparaciones, mantenimientos y servicios realizados cuando el módulo esté disponible.</p>
+                    </div>
+
+                </section>
+
+            </div>
+
+            <section class="panel-seccion">
+
+                <div class="panel-seccion-titulo">
+                    <h2>¿Necesitás ayuda?</h2>
+                    <p>Estamos para ayudarte a encontrar los repuestos adecuados.</p>
+                </div>
+
+                <a href="/contacto" class="panel-boton">
+                    Contactar con nosotros →
+                </a>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>

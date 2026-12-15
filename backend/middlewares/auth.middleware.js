@@ -35,3 +35,10 @@ exports.requerirAdmin = (req, res, next) => {
 
     next();
 };
+
+exports.requerirCliente = (req, res, next) => {
+    if (req.usuario?.rol !== 'cliente')
+        return res.status(403).send('Acceso no autorizado.');
+
+    next();
+};
