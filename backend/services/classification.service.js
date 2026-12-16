@@ -38,10 +38,28 @@ const clasificacion = (modelo, campo) => ({
     }
 });
 
-const validarVehiculo = datos => ({
-    marca: V.texto(datos.marca, 'Marca del vehículo', 100),
-    modelo: V.texto(datos.modelo, 'Modelo del vehículo', 100)
-});
+const tiposVehiculos = new Set([
+    'auto',
+    'moto',
+    'camioneta',
+    'camion',
+    'utilitario',
+    'otro'
+]);
+
+const validarVehiculo = datos => {
+    const tipo = V.texto(datos.tipo, 'Tipo de vehículo', 30)
+        .toLowerCase();
+
+    if (!tiposVehiculos.has(tipo))
+        V.error('El tipo de vehículo no es válido.');
+
+    return {
+        marca: V.texto(datos.marca, 'Marca del vehículo', 100),
+        modelo: V.texto(datos.modelo, 'Modelo del vehículo', 100),
+        tipo
+    };
+};
 
 exports.categorias = clasificacion(Category, 'Categoría');
 

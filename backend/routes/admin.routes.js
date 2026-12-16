@@ -4,6 +4,11 @@ const admin = require('../controllers/admin.controller');
 const product = require('../controllers/product.controller');
 const inventory = require('../controllers/inventory.controller');
 const classification = require('../controllers/classification.controller');
+const image = require('../controllers/image.controller');
+
+const { recibirImagen } = require(
+    '../middlewares/upload.middleware'
+);
 
 const {
     requerirSesion,
@@ -52,5 +57,12 @@ router.delete('/api/productos/:id',
 // Corrección directa de existencias
 router.put('/api/inventario/:id',
     validarCSRF, inventory.establecer);
+
+// Subida de imágenes
+router.post('/api/imagenes',
+    recibirImagen,
+    validarCSRF,
+    image.subir
+);
 
 module.exports = router;

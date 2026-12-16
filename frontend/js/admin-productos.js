@@ -171,6 +171,24 @@ const crearFila = producto => `
         data-id="${Number(producto.id)}"
         title="Gestionar stock"
         aria-label="Gestionar stock">📦</button>
+        <button class="producto-accion compatibilidad"
+    data-accion="compatibilidad"
+    data-id="${Number(producto.id)}"
+    title="Vehículos compatibles"
+    aria-label="Vehículos compatibles">
+
+    <svg viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true">
+
+        <path d="M5 17h14v-5l-2-6H7l-2 6z"/>
+        <path d="M5 12h14M5 17v3M19 17v3"/>
+        <path d="M8 15h1M15 15h1"/>
+
+    </svg>
+
+</button>
 
     <button class="producto-accion ${producto.activo ? 'desactivar' : 'activar'}"
         data-accion="estado"
@@ -394,6 +412,8 @@ const abrirProducto = async (producto = null) => {
             });
         }
 
+        prepararImagen(producto?.imagen ?? '');
+
         if (!modalProducto.open)
             modalProducto.showModal();
 
@@ -435,11 +455,13 @@ formProducto.addEventListener('submit', async evento => {
     $('productoFormMensaje').textContent = '';
 
     try {
-        await enviar(
-            id ? `/admin/api/productos/${id}` : '/admin/api/productos',
-            id ? 'PUT' : 'POST',
-            datos
-        );
+    datos.imagen = await subirImagenProducto();
+
+    await enviar(
+        id ? `/admin/api/productos/${id}` : '/admin/api/productos',
+        id ? 'PUT' : 'POST',
+        datos
+    );
 
         modalProducto.close();
 
@@ -552,6 +574,11 @@ $('tablaProductos').addEventListener('click', async evento => {
     );
 
     if (!producto) return;
+
+    if (boton.dataset.accion === 'compatibilidad') {
+    await abrirCompatibilidades(producto);
+    return;
+}
 
     if (boton.dataset.accion === 'stock') {
     await abrirStock(producto);
