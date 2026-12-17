@@ -196,3 +196,51 @@ exports.establecerStock = async (id, cantidad) => {
 
     return rows[0];
 };
+
+exports.listarCatalogo = async () => {
+    const { rows } = await db.query(`
+        SELECT
+            p.codigo,
+            p.nombre,
+            p.descripcion,
+            p.precio,
+            p.stock,
+            p.imagen,
+            c.nombre AS categoria,
+            m.nombre AS marca,
+
+            COALESCE(
+                (
+                    SELECT json_agg(
+                        json_build_object(
+                            'tipo', v.tipo,
+                            'vehiculoMarca', v.marca,
+                            'modelo', v.modelo,
+                            'desde', co.desde,
+                            'hasta', co.hasta
+                        )
+                        ORDER BY v.marca, v.modelo, co.desde
+                    )
+                    FROM compatibilidades co
+                    JOIN vehiculos v
+                        ON v.id = co.vehiculo_id
+                    WHERE co.producto_id = p.id
+                ),
+                '[]'::json
+            ) AS compatibilidades
+
+        FROM productos p
+
+        JOIN categorias c
+            ON c.id = p.categoria_id
+
+        JOIN marcas m
+            ON m.id = p.marca_id
+
+        WHERE p.activo = TRUE
+
+        ORDER BY p.nombre, p.codigo
+    `);
+
+    return rows;
+};

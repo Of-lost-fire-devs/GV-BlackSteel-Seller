@@ -1,152 +1,80 @@
-document.addEventListener('DOMContentLoaded', () => {
+'use strict';
+
+document.addEventListener('DOMContentLoaded', async () => {
 
     // =====================================
-    // CONFIGURACIÓN DEL CATÁLOGO
+    // CONFIGURACIÓN
     // =====================================
 
+    const $ = id => document.getElementById(id);
     const pantallaMovil = window.matchMedia('(max-width: 650px)');
 
     let PRODUCTOS_POR_PAGINA = pantallaMovil.matches ? 10 : 30;
     let paginaActual = 1;
     let totalPaginas = 1;
 
-    // =====================================
-    // PRODUCTOS DE MUESTRA
-    // =====================================
+    let productos = [];
+    let seleccion = [];
+    let productoActual = null;
 
-    const productos = [
-        { codigo:'FR-001', nombre:'Pastillas de freno delanteras', marca:'Bosch', categoria:'frenos', tipo:'auto', vehiculoMarca:'toyota', modelo:'corolla', desde:2015, hasta:2022, precio:25000, stock:12 },
-        { codigo:'FL-002', nombre:'Filtro de aceite', marca:'Mann', categoria:'filtros', tipo:'auto', vehiculoMarca:'volkswagen', modelo:'gol', desde:2010, hasta:2020, precio:12500, stock:10 },
-        { codigo:'TR-003', nombre:'Kit de transmisión', marca:'DID', categoria:'transmision', tipo:'moto', vehiculoMarca:'honda', modelo:'wave', desde:2015, hasta:2025, precio:32000, stock:8 },
-        { codigo:'MT-004', nombre:'Juego de juntas de motor', marca:'Taranto', categoria:'motor', tipo:'auto', vehiculoMarca:'toyota', modelo:'corolla', desde:2018, hasta:2024, precio:48000, stock:6 },
-        { codigo:'SU-005', nombre:'Amortiguador delantero', marca:'Monroe', categoria:'suspension', tipo:'auto', vehiculoMarca:'ford', modelo:'ka', desde:2016, hasta:2021, precio:56000, stock:7 },
-        { codigo:'EL-006', nombre:'Bujía de encendido', marca:'NGK', categoria:'electricidad', tipo:'moto', vehiculoMarca:'honda', modelo:'wave', desde:2018, hasta:2025, precio:8500, stock:20 },
-        { codigo:'FR-007', nombre:'Disco de freno', marca:'Fremax', categoria:'frenos', tipo:'auto', vehiculoMarca:'volkswagen', modelo:'gol', desde:2014, hasta:2022, precio:39000, stock:9 },
-        { codigo:'FL-008', nombre:'Filtro de aire', marca:'Fram', categoria:'filtros', tipo:'moto', vehiculoMarca:'yamaha', modelo:'fz', desde:2017, hasta:2025, precio:14500, stock:15 },
-        { codigo:'TR-009', nombre:'Cadena de transmisión', marca:'DID', categoria:'transmision', tipo:'moto', vehiculoMarca:'yamaha', modelo:'fz', desde:2017, hasta:2025, precio:22000, stock:11 },
-        { codigo:'MT-010', nombre:'Correa de distribución', marca:'Continental', categoria:'motor', tipo:'auto', vehiculoMarca:'ford', modelo:'ka', desde:2016, hasta:2021, precio:28500, stock:5 },
-        { codigo:'FR-011', nombre:'Pastillas de freno traseras', marca:'Bosch', categoria:'frenos', tipo:'auto', vehiculoMarca:'toyota', modelo:'corolla', desde:2015, hasta:2022, precio:23000, stock:8 },
-        { codigo:'FL-012', nombre:'Filtro de combustible', marca:'Mann', categoria:'filtros', tipo:'auto', vehiculoMarca:'volkswagen', modelo:'gol', desde:2010, hasta:2020, precio:11000, stock:12 },
-        { codigo:'MT-013', nombre:'Pistón de motor', marca:'Taranto', categoria:'motor', tipo:'moto', vehiculoMarca:'honda', modelo:'wave', desde:2015, hasta:2025, precio:35000, stock:4 },
-        { codigo:'SU-014', nombre:'Amortiguador trasero', marca:'Monroe', categoria:'suspension', tipo:'auto', vehiculoMarca:'ford', modelo:'ka', desde:2016, hasta:2021, precio:52000, stock:6 },
-        { codigo:'EL-015', nombre:'Batería', marca:'Bosch', categoria:'electricidad', tipo:'auto', vehiculoMarca:'toyota', modelo:'corolla', desde:2015, hasta:2022, precio:78000, stock:5 },
-        { codigo:'TR-016', nombre:'Piñón de transmisión', marca:'DID', categoria:'transmision', tipo:'moto', vehiculoMarca:'yamaha', modelo:'fz', desde:2017, hasta:2025, precio:18000, stock:9 },
-        { codigo:'FL-017', nombre:'Filtro de habitáculo', marca:'Fram', categoria:'filtros', tipo:'auto', vehiculoMarca:'ford', modelo:'ka', desde:2016, hasta:2021, precio:13500, stock:10 },
-        { codigo:'FR-018', nombre:'Disco de freno trasero', marca:'Fremax', categoria:'frenos', tipo:'auto', vehiculoMarca:'toyota', modelo:'corolla', desde:2018, hasta:2024, precio:42000, stock:7 },
-        { codigo:'EL-019', nombre:'Regulador de voltaje', marca:'NGK', categoria:'electricidad', tipo:'moto', vehiculoMarca:'honda', modelo:'wave', desde:2018, hasta:2025, precio:19500, stock:6 },
-        { codigo:'MT-020', nombre:'Árbol de levas', marca:'Taranto', categoria:'motor', tipo:'auto', vehiculoMarca:'volkswagen', modelo:'gol', desde:2014, hasta:2022, precio:68000, stock:3 },
-        { codigo:'SU-021', nombre:'Bujes de suspensión', marca:'Monroe', categoria:'suspension', tipo:'auto', vehiculoMarca:'toyota', modelo:'corolla', desde:2015, hasta:2022, precio:16500, stock:12 },
-        { codigo:'TR-022', nombre:'Corona de transmisión', marca:'DID', categoria:'transmision', tipo:'moto', vehiculoMarca:'honda', modelo:'wave', desde:2015, hasta:2025, precio:21000, stock:8 },
-        { codigo:'FL-023', nombre:'Filtro de aceite para moto', marca:'Fram', categoria:'filtros', tipo:'moto', vehiculoMarca:'yamaha', modelo:'fz', desde:2017, hasta:2025, precio:9500, stock:14 },
-        { codigo:'EL-024', nombre:'Bobina de encendido', marca:'NGK', categoria:'electricidad', tipo:'auto', vehiculoMarca:'ford', modelo:'ka', desde:2016, hasta:2021, precio:31000, stock:5 },
-        { codigo:'MT-025', nombre:'Juego de aros de pistón', marca:'Taranto', categoria:'motor', tipo:'moto', vehiculoMarca:'honda', modelo:'wave', desde:2015, hasta:2025, precio:27000, stock:7 },
-        { codigo:'FR-026', nombre:'Líquido de frenos', marca:'Bosch', categoria:'frenos', tipo:'auto', vehiculoMarca:'volkswagen', modelo:'gol', desde:2010, hasta:2020, precio:9000, stock:20 },
-        { codigo:'SU-027', nombre:'Resorte de suspensión', marca:'Monroe', categoria:'suspension', tipo:'auto', vehiculoMarca:'ford', modelo:'ka', desde:2016, hasta:2021, precio:29500, stock:6 },
-        { codigo:'TR-028', nombre:'Cable de embrague', marca:'DID', categoria:'transmision', tipo:'moto', vehiculoMarca:'yamaha', modelo:'fz', desde:2017, hasta:2025, precio:12500, stock:10 },
-        { codigo:'EL-029', nombre:'Faro delantero', marca:'NGK', categoria:'electricidad', tipo:'moto', vehiculoMarca:'honda', modelo:'wave', desde:2018, hasta:2025, precio:38000, stock:4 },
-        { codigo:'MT-030', nombre:'Bomba de aceite', marca:'Taranto', categoria:'motor', tipo:'auto', vehiculoMarca:'toyota', modelo:'corolla', desde:2018, hasta:2024, precio:44000, stock:5 },
-        { codigo:'EL-031', nombre:'Alternador', marca:'Bosch', categoria:'electricidad', tipo:'auto', vehiculoMarca:'toyota', modelo:'corolla', desde:2015, hasta:2022, precio:145000, stock:4 }
-    ];
+    const productosPorCodigo = new Map();
+    const cantidades = new Map();
+
+    const tiposVehiculos = {
+        auto: 'Auto',
+        moto: 'Moto',
+        camioneta: 'Camioneta',
+        camion: 'Camión',
+        utilitario: 'Utilitario',
+        otro: 'Otro'
+    };
 
     // =====================================
     // ELEMENTOS HTML
     // =====================================
 
-    const productosPorCodigo = new Map(
-        productos.map(p => [p.codigo, p])
-    );
+    const lista = $('listaProductos');
+    const busqueda = $('busquedaGeneral');
+    const tipo = $('tipoVehiculo');
+    const marca = $('marcaVehiculo');
+    const modelo = $('modeloVehiculo');
+    const anio = $('anioVehiculo');
+    const categoria = $('categoriaProducto');
 
-    const lista = document.getElementById('listaProductos');
-    const busqueda = document.getElementById('busquedaGeneral');
-    const tipo = document.getElementById('tipoVehiculo');
-    const marca = document.getElementById('marcaVehiculo');
-    const modelo = document.getElementById('modeloVehiculo');
-    const anio = document.getElementById('anioVehiculo');
-    const categoria = document.getElementById('categoriaProducto');
+    const contador = $('contadorProductos');
+    const sinResultados = $('sinResultados');
+    const limpiar = $('limpiarFiltros');
 
-    const contador = document.getElementById('contadorProductos');
-    const sinResultados = document.getElementById('sinResultados');
-    const limpiar = document.getElementById('limpiarFiltros');
-
-    const contadorSeleccion = document.getElementById('contadorSeleccion');
-    const contadorSeleccionInferior = document.getElementById('contadorSeleccionInferior');
-    const irPresupuesto = document.getElementById('irPresupuesto');
+    const contadorSeleccion = $('contadorSeleccion');
+    const contadorSeleccionInferior = $('contadorSeleccionInferior');
+    const irPresupuesto = $('irPresupuesto');
 
     const resumenSuperior = document.querySelector('.mi-seleccion');
     const resumenPresupuesto = document.querySelector('.catalogo-presupuesto');
 
-    const paginacion = document.getElementById('catalogoPaginacion');
-    const informacionPagina = document.getElementById('informacionPagina');
-    const controlesPaginacion = document.getElementById('controlesPaginacion');
-    const resultadosCatalogo = document.getElementById('resultadosCatalogo');
+    const paginacion = $('catalogoPaginacion');
+    const informacionPagina = $('informacionPagina');
+    const controlesPaginacion = $('controlesPaginacion');
+    const resultadosCatalogo = $('resultadosCatalogo');
 
-    const modal = document.getElementById('productoModal');
-    const cerrarModal = document.getElementById('cerrarModal');
-    const agregarModal = document.getElementById('agregarDesdeModal');
+    const modal = $('productoModal');
+    const cerrarModal = $('cerrarModal');
+    const agregarModal = $('agregarDesdeModal');
 
-    if (
-        !lista || !busqueda || !tipo || !marca || !modelo ||
-        !anio || !categoria || !contador || !sinResultados ||
-        !limpiar || !contadorSeleccion || !irPresupuesto ||
-        !modal || !cerrarModal || !agregarModal ||
-        !contadorSeleccionInferior || !paginacion ||
-        !informacionPagina || !controlesPaginacion ||
-        !resumenSuperior || !resumenPresupuesto ||
-        !resultadosCatalogo
-    ) {
-        console.error('Faltan elementos HTML necesarios del catálogo.');
+    if ([
+        lista, busqueda, tipo, marca, modelo, anio,
+        categoria, contador, sinResultados, limpiar,
+        contadorSeleccion, contadorSeleccionInferior,
+        irPresupuesto, resumenSuperior, resumenPresupuesto,
+        paginacion, informacionPagina, controlesPaginacion,
+        resultadosCatalogo, modal, cerrarModal, agregarModal
+    ].some(elemento => !elemento)) {
+        console.error('Faltan elementos HTML del catálogo.');
         return;
     }
 
     // =====================================
-    // SELECCIÓN Y ALMACENAMIENTO
-    // =====================================
-
-    let seleccion = [];
-    let productoActual = null;
-
-    try {
-        seleccion = JSON.parse(
-            localStorage.getItem('presupuesto')
-        ) || [];
-
-        if (!Array.isArray(seleccion)) {
-            seleccion = [];
-        }
-
-    } catch {
-        seleccion = [];
-    }
-
-    const cantidades = new Map();
-
-    productos.forEach(producto => {
-        const seleccionado = seleccion.find(
-            item => item.codigo === producto.codigo
-        );
-
-        cantidades.set(
-            producto.codigo,
-            normalizarCantidad(
-                seleccionado ? seleccionado.cantidad : 1,
-                producto.stock
-            )
-        );
-    });
-
-    function guardarSeleccion() {
-        localStorage.setItem(
-            'presupuesto',
-            JSON.stringify(seleccion)
-        );
-    }
-
-    function estaSeleccionado(codigo) {
-        return seleccion.some(item => item.codigo === codigo);
-    }
-
-    // =====================================
-    // FORMATO DE PRECIOS
+    // FUNCIONES AUXILIARES
     // =====================================
 
     const formateadorPrecio = new Intl.NumberFormat('es-AR', {
@@ -155,67 +83,355 @@ document.addEventListener('DOMContentLoaded', () => {
         maximumFractionDigits: 0
     });
 
-    function formatoPrecio(precio) {
-        return formateadorPrecio.format(precio);
+    const formatoPrecio = precio =>
+        formateadorPrecio.format(precio);
+
+    const normalizar = valor =>
+        String(valor ?? '')
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
+            .trim()
+            .toLowerCase();
+
+    const escapar = valor =>
+        String(valor ?? '').replace(/[&<>"']/g, caracter => ({
+            '&': '&amp;',
+            '<': '&lt;',
+            '>': '&gt;',
+            '"': '&quot;',
+            "'": '&#39;'
+        })[caracter]);
+
+    const valoresUnicos = valores =>
+        [...new Set(valores.filter(Boolean))]
+            .sort((a, b) => a.localeCompare(b, 'es'));
+
+    const obtenerCompatibilidades = producto =>
+        Array.isArray(producto.compatibilidades)
+            ? producto.compatibilidades
+            : [];
+
+    function obtenerImagen(producto) {
+        const ruta = producto.imagen || '';
+
+        return /^\/imgs\/productos\/[a-zA-Z0-9_.-]+\.(jpg|jpeg|png|webp)$/i
+            .test(ruta) ? ruta : '';
     }
 
-    // =====================================
-    // CONTROL DE CANTIDADES
-    // =====================================
-
     function normalizarCantidad(cantidad, stock) {
+        if (stock <= 0) return 0;
+
         cantidad = Number(cantidad);
 
-        if (!Number.isInteger(cantidad)) {
+        if (!Number.isInteger(cantidad))
             cantidad = 1;
-        }
 
         return Math.min(stock, Math.max(1, cantidad));
     }
 
-    function actualizarCantidad(tarjeta, producto, cantidad) {
+    // =====================================
+    // ALMACENAMIENTO DE SELECCIÓN
+    // =====================================
 
-        cantidad = normalizarCantidad(cantidad, producto.stock);
+    function recuperarSeleccion() {
+        try {
+            const datos = JSON.parse(
+                localStorage.getItem('presupuesto')
+            );
 
-        const campo = tarjeta.querySelector('.cantidad-producto');
-        const botonMenos = tarjeta.querySelector('.cantidad-menos');
-        const botonMas = tarjeta.querySelector('.cantidad-mas');
+            return Array.isArray(datos)
+                ? datos.filter(item => item && typeof item === 'object')
+                : [];
 
-        campo.value = cantidad;
-        botonMenos.disabled = cantidad <= 1;
-        botonMas.disabled = cantidad >= producto.stock;
-
-        cantidades.set(producto.codigo, cantidad);
-
-        const seleccionado = seleccion.find(
-            item => item.codigo === producto.codigo
-        );
-
-        if (seleccionado && seleccionado.cantidad !== cantidad) {
-            seleccionado.cantidad = cantidad;
-            guardarSeleccion();
-            actualizarSeleccion();
+        } catch {
+            return [];
         }
+    }
 
-        return cantidad;
+    function guardarSeleccion() {
+        try {
+            localStorage.setItem(
+                'presupuesto',
+                JSON.stringify(seleccion)
+            );
+
+            return true;
+
+        } catch (error) {
+            console.error('No se pudo guardar el presupuesto:', error);
+            return false;
+        }
+    }
+
+    const estaSeleccionado = codigo =>
+        seleccion.some(item => item.codigo === codigo);
+
+    function crearItemSeleccion(producto, cantidad) {
+        return {
+            codigo: producto.codigo,
+            nombre: producto.nombre,
+            marca: producto.marca,
+            precio: formatoPrecio(producto.precio),
+            cantidad: normalizarCantidad(cantidad, producto.stock),
+            stock: producto.stock,
+            imagen: obtenerImagen(producto),
+            descripcion: producto.descripcion ||
+                `Repuesto de la categoría ${producto.categoria}.`
+        };
     }
 
     // =====================================
-    // CREAR TARJETAS DE PRODUCTOS
+    // SINCRONIZAR SELECCIÓN CON INVENTARIO
+    // =====================================
+
+    function sincronizarSeleccion() {
+        const anterior = recuperarSeleccion();
+        const registrados = new Set();
+
+        seleccion = [];
+
+        anterior.forEach(item => {
+            const producto = productosPorCodigo.get(item.codigo);
+
+            if (!producto || producto.stock <= 0 ||
+                registrados.has(item.codigo)) return;
+
+            seleccion.push(
+                crearItemSeleccion(producto, item.cantidad)
+            );
+
+            registrados.add(item.codigo);
+        });
+
+        cantidades.clear();
+
+        productos.forEach(producto => {
+            const item = seleccion.find(
+                seleccionado => seleccionado.codigo === producto.codigo
+            );
+
+            cantidades.set(
+                producto.codigo,
+                normalizarCantidad(item?.cantidad ?? 1, producto.stock)
+            );
+        });
+
+        guardarSeleccion();
+    }
+
+    // =====================================
+    // CARGAR PRODUCTOS DESDE LA API
+    // =====================================
+
+    async function cargarProductos() {
+        contador.textContent = 'Cargando catálogo...';
+        sinResultados.hidden = true;
+        paginacion.hidden = true;
+        irPresupuesto.disabled = true;
+
+        try {
+            const respuesta = await fetch('/api/catalogo', {
+                method: 'GET',
+                headers: {
+                    Accept: 'application/json'
+                },
+                cache: 'no-store'
+            });
+
+            const resultado = await respuesta.json();
+
+            if (!respuesta.ok || !resultado.ok ||
+                !Array.isArray(resultado.datos)) {
+                throw new Error(
+                    resultado.mensaje || 'No se pudo cargar el catálogo.'
+                );
+            }
+
+            productos = resultado.datos;
+
+            productosPorCodigo.clear();
+
+            productos.forEach(producto => {
+                productosPorCodigo.set(producto.codigo, producto);
+            });
+
+            sincronizarSeleccion();
+            cargarFiltros();
+            actualizarSeleccion();
+            renderizarCatalogo();
+
+            return true;
+
+        } catch (error) {
+            console.error('Error al cargar catálogo:', error);
+
+            contador.textContent =
+                'No se pudo cargar el catálogo. Intentá nuevamente.';
+
+            lista.replaceChildren();
+
+            const reintentar = document.createElement('button');
+
+            reintentar.type = 'button';
+            reintentar.className = 'producto-button';
+            reintentar.textContent = 'Reintentar';
+
+            reintentar.addEventListener('click', () => {
+                window.location.reload();
+            });
+
+            lista.appendChild(reintentar);
+
+            return false;
+        }
+    }
+
+    // =====================================
+    // FILTROS DINÁMICOS
+    // =====================================
+
+    function cargarOpciones(select, valores, inicial, etiquetas = {}) {
+        select.replaceChildren(new Option(inicial, ''));
+
+        valores.forEach(valor => {
+            select.add(new Option(
+                etiquetas[valor] || valor,
+                valor
+            ));
+        });
+    }
+
+    function cargarFiltros() {
+        const compatibilidades = productos.flatMap(
+            obtenerCompatibilidades
+        );
+
+        const tipos = valoresUnicos(
+            compatibilidades.map(v => v.tipo)
+        );
+
+        const categorias = valoresUnicos(
+            productos.map(p => p.categoria)
+        );
+
+        cargarOpciones(tipo, tipos, 'Todos', tiposVehiculos);
+        cargarOpciones(categoria, categorias, 'Todas');
+
+        actualizarMarcas(false);
+    }
+
+    function actualizarMarcas(renderizar = true) {
+        const compatibilidades = productos
+            .flatMap(obtenerCompatibilidades)
+            .filter(v => !tipo.value || v.tipo === tipo.value);
+
+        const marcas = valoresUnicos(
+            compatibilidades.map(v => v.vehiculoMarca)
+        );
+
+        cargarOpciones(marca, marcas, 'Todas');
+        actualizarModelos(false);
+
+        if (renderizar) filtrarProductos();
+    }
+
+    function actualizarModelos(renderizar = true) {
+        const compatibilidades = productos
+            .flatMap(obtenerCompatibilidades)
+            .filter(v =>
+                (!tipo.value || v.tipo === tipo.value) &&
+                (!marca.value || v.vehiculoMarca === marca.value)
+            );
+
+        const modelos = valoresUnicos(
+            compatibilidades.map(v => v.modelo)
+        );
+
+        cargarOpciones(modelo, modelos, 'Todos');
+
+        if (renderizar) filtrarProductos();
+    }
+
+    // =====================================
+    // FILTRADO Y ORDENAMIENTO
+    // =====================================
+
+    function obtenerProductosFiltrados() {
+        const texto = normalizar(busqueda.value);
+
+        const filtroVehiculo = Boolean(
+            tipo.value || marca.value ||
+            modelo.value || anio.value
+        );
+
+        const filtrados = productos.filter(producto => {
+            const coincideTexto = [
+                producto.nombre,
+                producto.codigo,
+                producto.marca
+            ].some(valor =>
+                normalizar(valor).includes(texto)
+            );
+
+            const coincideCategoria =
+                !categoria.value ||
+                producto.categoria === categoria.value;
+
+            const coincideVehiculo =
+                !filtroVehiculo ||
+                obtenerCompatibilidades(producto).some(v =>
+                    (!tipo.value || v.tipo === tipo.value) &&
+                    (!marca.value || v.vehiculoMarca === marca.value) &&
+                    (!modelo.value || v.modelo === modelo.value) &&
+                    (!anio.value || (
+                        Number(anio.value) >= v.desde &&
+                        Number(anio.value) <= v.hasta
+                    ))
+                );
+
+            return coincideTexto &&
+                coincideCategoria &&
+                coincideVehiculo;
+        });
+
+        const prioridad = new Map(
+            seleccion.map((item, indice) => [item.codigo, indice])
+        );
+
+        filtrados.sort((a, b) =>
+            (prioridad.get(b.codigo) ?? -1) -
+            (prioridad.get(a.codigo) ?? -1)
+        );
+
+        return filtrados;
+    }
+
+    function filtrarProductos() {
+        paginaActual = 1;
+        renderizarCatalogo();
+    }
+
+    // =====================================
+    // CREAR TARJETAS
     // =====================================
 
     function crearTarjeta(producto) {
-
         const tarjeta = document.createElement('article');
 
         tarjeta.className = 'producto-card';
         tarjeta.dataset.codigo = producto.codigo;
 
         const seleccionado = estaSeleccionado(producto.codigo);
-        const cantidad = cantidades.get(producto.codigo) || 1;
+        const agotado = producto.stock <= 0;
 
-        const rutaImagen = producto.imagen ||
-            `/imgs/productos/${producto.codigo}.jpg`;
+        const cantidad = normalizarCantidad(
+            cantidades.get(producto.codigo) ?? 1,
+            producto.stock
+        );
+
+        const codigo = escapar(producto.codigo);
+        const nombre = escapar(producto.nombre);
+        const rutaImagen = obtenerImagen(producto);
 
         tarjeta.classList.toggle(
             'producto-seleccionado',
@@ -230,11 +446,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     &#10003; SELECCIONADO
                 </span>
 
-                <img
-                    src="${rutaImagen}"
-                    alt="${producto.nombre}"
-                    loading="lazy"
-                >
+                <img alt="${nombre}" loading="lazy" hidden>
 
                 <span class="imagen-fallback">
                     Imagen no disponible
@@ -245,16 +457,22 @@ document.addEventListener('DOMContentLoaded', () => {
             <div class="producto-info">
 
                 <span class="producto-categoria">
-                    ${producto.categoria}
+                    ${escapar(producto.categoria)}
                 </span>
 
-                <h3>${producto.nombre}</h3>
+                <h3>${nombre}</h3>
 
-                <p>Código: ${producto.codigo}</p>
-                <p>Marca: ${producto.marca}</p>
+                <p>Código: ${codigo}</p>
+                <p>Marca: ${escapar(producto.marca)}</p>
 
                 <p class="producto-precio">
                     ${formatoPrecio(producto.precio)}
+                </p>
+
+                <p>
+                    ${agotado
+                        ? 'Sin stock disponible'
+                        : `Stock: ${producto.stock} unidades`}
                 </p>
 
                 <button type="button" class="producto-button">
@@ -263,37 +481,32 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 <div class="cantidad-seleccion">
 
-                    <label for="cantidad-${producto.codigo}">
+                    <label for="cantidad-${codigo}">
                         Cantidad:
                     </label>
 
                     <div class="cantidad-control">
 
-                        <button
-                            type="button"
+                        <button type="button"
                             class="cantidad-btn cantidad-menos"
                             aria-label="Disminuir cantidad"
-                            ${cantidad <= 1 ? 'disabled' : ''}
-                        >
+                            ${cantidad <= 1 ? 'disabled' : ''}>
                             &minus;
                         </button>
 
-                        <input
-                            type="number"
-                            id="cantidad-${producto.codigo}"
+                        <input type="number"
+                            id="cantidad-${codigo}"
                             class="cantidad-producto"
                             value="${cantidad}"
-                            min="1"
+                            min="${agotado ? 0 : 1}"
                             max="${producto.stock}"
                             readonly
-                        >
+                            ${agotado ? 'disabled' : ''}>
 
-                        <button
-                            type="button"
+                        <button type="button"
                             class="cantidad-btn cantidad-mas"
                             aria-label="Aumentar cantidad"
-                            ${cantidad >= producto.stock ? 'disabled' : ''}
-                        >
+                            ${cantidad >= producto.stock ? 'disabled' : ''}>
                             +
                         </button>
 
@@ -301,42 +514,41 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 </div>
 
-                <button
-                    type="button"
+                <button type="button"
                     class="seleccionar-producto ${seleccionado ? 'seleccionado' : ''}"
                     aria-pressed="${seleccionado}"
-                >
-                    ${seleccionado
-                        ? 'Quitar de mi selección'
-                        : 'Agregar a mi selección'}
+                    ${agotado ? 'disabled' : ''}>
+
+                    ${agotado
+                        ? 'Producto agotado'
+                        : seleccionado
+                            ? 'Quitar de mi selección'
+                            : 'Agregar a mi selección'}
+
                 </button>
 
             </div>
         `;
 
-        // CONTROL DE IMÁGENES
-
         const imagen = tarjeta.querySelector('.producto-imagen img');
-        const imagenFallback = tarjeta.querySelector('.imagen-fallback');
+        const fallback = tarjeta.querySelector('.imagen-fallback');
 
-        function imagenCargada() {
-            imagen.hidden = false;
-            imagenFallback.hidden = true;
-        }
+        if (rutaImagen) {
+            imagen.addEventListener('load', () => {
+                imagen.hidden = false;
+                fallback.hidden = true;
+            });
 
-        function imagenNoDisponible() {
-            imagen.hidden = true;
-            imagenFallback.hidden = false;
-        }
+            imagen.addEventListener('error', () => {
+                imagen.hidden = true;
+                fallback.hidden = false;
+            });
 
-        imagen.addEventListener('load', imagenCargada);
-        imagen.addEventListener('error', imagenNoDisponible);
+            imagen.src = rutaImagen;
 
-        if (imagen.complete) {
-            if (imagen.naturalWidth > 0) {
-                imagenCargada();
-            } else {
-                imagenNoDisponible();
+            if (imagen.complete && imagen.naturalWidth > 0) {
+                imagen.hidden = false;
+                fallback.hidden = true;
             }
         }
 
@@ -344,13 +556,44 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // =====================================
+    // CONTROL DE CANTIDADES
+    // =====================================
+
+    function actualizarCantidad(tarjeta, producto, cantidad) {
+        if (producto.stock <= 0) return;
+
+        cantidad = normalizarCantidad(cantidad, producto.stock);
+
+        const campo = tarjeta.querySelector('.cantidad-producto');
+        const menos = tarjeta.querySelector('.cantidad-menos');
+        const mas = tarjeta.querySelector('.cantidad-mas');
+
+        campo.value = cantidad;
+
+        menos.disabled = cantidad <= 1;
+        mas.disabled = cantidad >= producto.stock;
+
+        cantidades.set(producto.codigo, cantidad);
+
+        const seleccionado = seleccion.find(
+            item => item.codigo === producto.codigo
+        );
+
+        if (seleccionado) {
+            seleccionado.cantidad = cantidad;
+
+            guardarSeleccion();
+            actualizarSeleccion();
+        }
+    }
+
+    // =====================================
     // RESUMEN DE SELECCIÓN
     // =====================================
 
     function actualizarSeleccion() {
-
         const unidades = seleccion.reduce(
-            (total, item) => total + Number(item.cantidad || 1),
+            (total, item) => total + item.cantidad,
             0
         );
 
@@ -358,15 +601,14 @@ document.addEventListener('DOMContentLoaded', () => {
         const haySeleccion = totalProductos > 0;
 
         const textoUnidades = unidades === 1
-            ? 'unidad'
-            : 'unidades';
+            ? 'unidad' : 'unidades';
 
         const textoProductos = totalProductos === 1
-            ? 'producto'
-            : 'productos';
+            ? 'producto' : 'productos';
 
         const resumen =
-            `${unidades} ${textoUnidades} de ${totalProductos} ${textoProductos}`;
+            `${unidades} ${textoUnidades} de ` +
+            `${totalProductos} ${textoProductos}`;
 
         contadorSeleccion.textContent = haySeleccion
             ? resumen
@@ -379,26 +621,30 @@ document.addEventListener('DOMContentLoaded', () => {
         irPresupuesto.disabled = !haySeleccion;
 
         resumenSuperior.classList.toggle(
-            'seleccion-activa',
-            haySeleccion
+            'seleccion-activa', haySeleccion
         );
 
         resumenPresupuesto.classList.toggle(
-            'presupuesto-activo',
-            haySeleccion
+            'presupuesto-activo', haySeleccion
         );
 
         if (productoActual) {
+            const seleccionado = estaSeleccionado(
+                productoActual.codigo
+            );
 
-            const seleccionado = estaSeleccionado(productoActual.codigo);
+            const agotado = productoActual.stock <= 0;
 
-            agregarModal.textContent = seleccionado
-                ? 'Quitar de mi selección'
-                : 'Agregar a mi selección';
+            agregarModal.disabled = agotado;
+
+            agregarModal.textContent = agotado
+                ? 'Producto agotado'
+                : seleccionado
+                    ? 'Quitar de mi selección'
+                    : 'Agregar a mi selección';
 
             agregarModal.classList.toggle(
-                'seleccionado',
-                seleccionado
+                'seleccionado', seleccionado
             );
         }
     }
@@ -408,38 +654,26 @@ document.addEventListener('DOMContentLoaded', () => {
     // =====================================
 
     function cambiarSeleccion(producto, cantidad) {
-
         const indice = seleccion.findIndex(
             item => item.codigo === producto.codigo
         );
 
         if (indice >= 0) {
-
             seleccion.splice(indice, 1);
 
         } else {
+            if (producto.stock <= 0) return;
 
-            cantidad = normalizarCantidad(cantidad, producto.stock);
+            cantidad = normalizarCantidad(
+                cantidad, producto.stock
+            );
 
             cantidades.set(producto.codigo, cantidad);
 
-            seleccion.push({
-    codigo: producto.codigo,
-    nombre: producto.nombre,
-    marca: producto.marca,
-    precio: formatoPrecio(producto.precio),
-    cantidad: cantidad,
+            seleccion.push(
+                crearItemSeleccion(producto, cantidad)
+            );
 
-    stock: producto.stock,
-
-    imagen: producto.imagen ||
-        `/imgs/productos/${producto.codigo}.jpg`,
-
-    descripcion: producto.descripcion ||
-        `Repuesto de ${producto.categoria}. Compatible con ${producto.vehiculoMarca} ${producto.modelo}, años ${producto.desde} a ${producto.hasta}.`
-});
-
-            // Los seleccionados aparecen primero.
             paginaActual = 1;
         }
 
@@ -449,72 +683,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // =====================================
-    // FILTRADO Y ORDENAMIENTO
-    // =====================================
-
-    function obtenerProductosFiltrados() {
-
-        const texto = busqueda.value.trim().toLowerCase();
-
-        const filtrados = productos.filter(p => {
-
-            const coincideTexto = [
-                p.nombre,
-                p.codigo,
-                p.marca
-            ].some(valor =>
-                valor.toLowerCase().includes(texto)
-            );
-
-            const coincideTipo =
-                !tipo.value || p.tipo === tipo.value;
-
-            const coincideMarca =
-                !marca.value || p.vehiculoMarca === marca.value;
-
-            const coincideModelo =
-                !modelo.value || p.modelo === modelo.value;
-
-            const coincideAnio =
-                !anio.value ||
-                (
-                    Number(anio.value) >= p.desde &&
-                    Number(anio.value) <= p.hasta
-                );
-
-            const coincideCategoria =
-                !categoria.value || p.categoria === categoria.value;
-
-            return (
-                coincideTexto &&
-                coincideTipo &&
-                coincideMarca &&
-                coincideModelo &&
-                coincideAnio &&
-                coincideCategoria
-            );
-        });
-
-        // PRODUCTOS SELECCIONADOS PRIMERO
-
-        const prioridad = new Map(
-            seleccion.map((item, indice) => [item.codigo, indice])
-        );
-
-        filtrados.sort((a, b) =>
-            (prioridad.get(b.codigo) ?? -1) -
-            (prioridad.get(a.codigo) ?? -1)
-        );
-
-        return filtrados;
-    }
-
-    // =====================================
     // RENDERIZAR CATÁLOGO
     // =====================================
 
     function renderizarCatalogo() {
-
         const filtrados = obtenerProductosFiltrados();
         const total = filtrados.length;
 
@@ -528,12 +700,13 @@ document.addEventListener('DOMContentLoaded', () => {
             Math.min(paginaActual, totalPaginas)
         );
 
-        const inicio = (paginaActual - 1) * PRODUCTOS_POR_PAGINA;
-        const fin = inicio + PRODUCTOS_POR_PAGINA;
+        const inicio =
+            (paginaActual - 1) * PRODUCTOS_POR_PAGINA;
 
-        const productosPagina = filtrados.slice(inicio, fin);
-
-        lista.innerHTML = '';
+        const productosPagina = filtrados.slice(
+            inicio,
+            inicio + PRODUCTOS_POR_PAGINA
+        );
 
         const fragmento = document.createDocumentFragment();
 
@@ -541,7 +714,7 @@ document.addEventListener('DOMContentLoaded', () => {
             fragmento.appendChild(crearTarjeta(producto));
         });
 
-        lista.appendChild(fragmento);
+        lista.replaceChildren(fragmento);
 
         contador.textContent =
             `Se encontraron ${total} de ${productos.length} productos.`;
@@ -552,17 +725,13 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // =====================================
-    // BOTONES DE PAGINACIÓN
+    // PAGINACIÓN
     // =====================================
 
     function crearBotonPagina(
-        texto,
-        pagina,
-        deshabilitado = false,
-        activo = false,
-        etiqueta = ''
+        texto, pagina, deshabilitado = false,
+        activo = false, etiqueta = ''
     ) {
-
         const boton = document.createElement('button');
 
         boton.type = 'button';
@@ -571,9 +740,8 @@ document.addEventListener('DOMContentLoaded', () => {
         boton.dataset.pagina = pagina;
         boton.disabled = deshabilitado;
 
-        if (etiqueta) {
+        if (etiqueta)
             boton.setAttribute('aria-label', etiqueta);
-        }
 
         if (activo) {
             boton.classList.add('pagina-activa');
@@ -583,21 +751,15 @@ document.addEventListener('DOMContentLoaded', () => {
         return boton;
     }
 
-    // =====================================
-    // RENDERIZAR PAGINACIÓN
-    // =====================================
-
     function renderizarPaginacion(total) {
+        controlesPaginacion.replaceChildren();
 
-        controlesPaginacion.innerHTML = '';
+        paginacion.hidden = total === 0;
 
-        if (total === 0) {
-            paginacion.hidden = true;
+        if (!total) {
             informacionPagina.textContent = '';
             return;
         }
-
-        paginacion.hidden = false;
 
         const desde =
             (paginaActual - 1) * PRODUCTOS_POR_PAGINA + 1;
@@ -610,149 +772,93 @@ document.addEventListener('DOMContentLoaded', () => {
         informacionPagina.textContent =
             `Mostrando ${desde}–${hasta} de ${total} productos`;
 
-        // BOTÓN ANTERIOR
-
         controlesPaginacion.appendChild(
             crearBotonPagina(
-                '‹',
-                paginaActual - 1,
+                '‹', paginaActual - 1,
                 paginaActual === 1,
-                false,
-                'Página anterior'
+                false, 'Página anterior'
             )
         );
 
-        // BOTONES NUMÉRICOS
-
         for (let pagina = 1; pagina <= totalPaginas; pagina++) {
-
             controlesPaginacion.appendChild(
                 crearBotonPagina(
-                    pagina,
-                    pagina,
-                    false,
+                    pagina, pagina, false,
                     pagina === paginaActual,
                     `Página ${pagina}`
                 )
             );
         }
 
-        // BOTÓN SIGUIENTE
-
         controlesPaginacion.appendChild(
             crearBotonPagina(
-                '›',
-                paginaActual + 1,
+                '›', paginaActual + 1,
                 paginaActual === totalPaginas,
-                false,
-                'Página siguiente'
+                false, 'Página siguiente'
             )
         );
     }
 
     // =====================================
-    // CAMBIAR DE PÁGINA
+    // MODAL DE PRODUCTOS
     // =====================================
 
-    controlesPaginacion.addEventListener('click', evento => {
+    function abrirProducto(producto) {
+        productoActual = producto;
 
-        const boton = evento.target.closest('.pagina-button');
+        const compatibilidades = obtenerCompatibilidades(producto);
 
-        if (!boton || boton.disabled) return;
+        $('modalNombre').textContent = producto.nombre;
+        $('modalCategoria').textContent = producto.categoria;
+        $('modalCodigo').textContent = `Código: ${producto.codigo}`;
+        $('modalMarca').textContent = `Marca: ${producto.marca}`;
 
-        const nuevaPagina = Number(boton.dataset.pagina);
+        $('modalDescripcion').textContent =
+            producto.descripcion || 'Sin descripción disponible.';
 
-        if (
-            !Number.isInteger(nuevaPagina) ||
-            nuevaPagina < 1 ||
-            nuevaPagina > totalPaginas ||
-            nuevaPagina === paginaActual
-        ) {
-            return;
-        }
+        $('modalCompatibilidad').textContent =
+            compatibilidades.length
+                ? compatibilidades.map(v =>
+                    `${v.vehiculoMarca} ${v.modelo}, ` +
+                    `años ${v.desde} a ${v.hasta}`
+                ).join(' · ')
+                : 'Sin compatibilidades registradas.';
 
-        paginaActual = nuevaPagina;
+        $('modalStock').textContent = producto.stock > 0
+            ? `Stock disponible: ${producto.stock} unidades.`
+            : 'Producto agotado.';
 
-        renderizarCatalogo();
+        $('modalPrecio').textContent =
+            formatoPrecio(producto.precio);
 
-        resultadosCatalogo.scrollIntoView({
-            behavior: 'smooth',
-            block: 'start'
-        });
-    });
+        modal.hidden = false;
+
+        actualizarSeleccion();
+    }
 
     // =====================================
-    // FILTROS DEL CATÁLOGO
+    // INICIALIZACIÓN
     // =====================================
 
-    function filtrarProductos() {
-        paginaActual = 1;
-        renderizarCatalogo();
-    }
+    const cargado = await cargarProductos();
 
-    function actualizarMarcas() {
+    if (!cargado) return;
 
-        marca.innerHTML = '<option value="">Todas</option>';
-        modelo.innerHTML = '<option value="">Todos</option>';
-
-        if (tipo.value) {
-
-            const marcas = [...new Set(
-                productos
-                    .filter(p => p.tipo === tipo.value)
-                    .map(p => p.vehiculoMarca)
-            )];
-
-            marcas.forEach(nombre => {
-
-                marca.add(new Option(
-                    nombre.charAt(0).toUpperCase() + nombre.slice(1),
-                    nombre
-                ));
-            });
-        }
-
-        filtrarProductos();
-    }
-
-    function actualizarModelos() {
-
-        modelo.innerHTML = '<option value="">Todos</option>';
-
-        if (tipo.value && marca.value) {
-
-            const modelos = [...new Set(
-                productos
-                    .filter(p =>
-                        p.tipo === tipo.value &&
-                        p.vehiculoMarca === marca.value
-                    )
-                    .map(p => p.modelo)
-            )];
-
-            modelos.forEach(nombre => {
-
-                modelo.add(new Option(
-                    nombre.charAt(0).toUpperCase() + nombre.slice(1),
-                    nombre
-                ));
-            });
-        }
-
-        filtrarProductos();
-    }
-
+    // =====================================
     // EVENTOS DE FILTROS
+    // =====================================
 
     busqueda.addEventListener('input', filtrarProductos);
-    tipo.addEventListener('change', actualizarMarcas);
-    marca.addEventListener('change', actualizarModelos);
+
+    tipo.addEventListener('change', () => actualizarMarcas());
+
+    marca.addEventListener('change', () => actualizarModelos());
+
     modelo.addEventListener('change', filtrarProductos);
     anio.addEventListener('input', filtrarProductos);
     categoria.addEventListener('change', filtrarProductos);
 
     limpiar.addEventListener('click', () => {
-
         busqueda.value = '';
         tipo.value = '';
         marca.value = '';
@@ -764,108 +870,61 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // =====================================
-    // EVENTOS DE LAS TARJETAS
+    // EVENTOS DE TARJETAS
     // =====================================
 
     lista.addEventListener('click', evento => {
-
         const tarjeta = evento.target.closest('.producto-card');
 
         if (!tarjeta) return;
 
-        const producto = productosPorCodigo.get(tarjeta.dataset.codigo);
+        const producto = productosPorCodigo.get(
+            tarjeta.dataset.codigo
+        );
 
         if (!producto) return;
 
         const campo = tarjeta.querySelector('.cantidad-producto');
 
-        // DISMINUIR CANTIDAD
+        if (evento.target.closest('.producto-button')) {
+            abrirProducto(producto);
+            return;
+        }
+
+        if (producto.stock <= 0) return;
 
         if (evento.target.closest('.cantidad-menos')) {
-
             actualizarCantidad(
-                tarjeta,
-                producto,
-                Number(campo.value) - 1
+                tarjeta, producto, Number(campo.value) - 1
             );
 
             return;
         }
-
-        // AUMENTAR CANTIDAD
 
         if (evento.target.closest('.cantidad-mas')) {
-
             actualizarCantidad(
-                tarjeta,
-                producto,
-                Number(campo.value) + 1
+                tarjeta, producto, Number(campo.value) + 1
             );
 
             return;
         }
-
-        // VER DETALLES
-
-        if (evento.target.closest('.producto-button')) {
-
-            productoActual = producto;
-
-            document.getElementById('modalNombre').textContent =
-                producto.nombre;
-
-            document.getElementById('modalCategoria').textContent =
-                producto.categoria;
-
-            document.getElementById('modalCodigo').textContent =
-                `Código: ${producto.codigo}`;
-
-            document.getElementById('modalMarca').textContent =
-                `Marca: ${producto.marca}`;
-
-            document.getElementById('modalDescripcion').textContent =
-                `Repuesto de la categoría ${producto.categoria}.`;
-
-            document.getElementById('modalCompatibilidad').textContent =
-                `Compatible con ${producto.vehiculoMarca} ${producto.modelo}, años ${producto.desde} a ${producto.hasta}.`;
-
-            document.getElementById('modalStock').textContent =
-                `Stock de muestra: ${producto.stock} unidades.`;
-
-            document.getElementById('modalPrecio').textContent =
-                formatoPrecio(producto.precio);
-
-            modal.hidden = false;
-
-            actualizarSeleccion();
-
-            return;
-        }
-
-        // AGREGAR O QUITAR DE LA SELECCIÓN
 
         if (evento.target.closest('.seleccionar-producto')) {
-
-            const cantidad = normalizarCantidad(
-                campo.value,
-                producto.stock
-            );
-
-            cambiarSeleccion(producto, cantidad);
+            cambiarSeleccion(producto, Number(campo.value));
         }
     });
 
     // =====================================
-    // VENTANA DE DETALLES
+    // EVENTOS DEL MODAL
     // =====================================
 
     agregarModal.addEventListener('click', () => {
+        if (!productoActual || productoActual.stock <= 0) return;
 
-        if (!productoActual) return;
-
-        const cantidad = cantidades.get(productoActual.codigo) || 1;
-
-        cambiarSeleccion(productoActual, cantidad);
+        cambiarSeleccion(
+            productoActual,
+            cantidades.get(productoActual.codigo) ?? 1
+        );
     });
 
     cerrarModal.addEventListener('click', () => {
@@ -873,17 +932,45 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     modal.addEventListener('click', evento => {
-
-        if (evento.target === modal) {
+        if (evento.target === modal)
             modal.hidden = true;
-        }
     });
 
     document.addEventListener('keydown', evento => {
-
-        if (evento.key === 'Escape') {
+        if (evento.key === 'Escape')
             modal.hidden = true;
-        }
+    });
+
+    // =====================================
+    // EVENTOS DE PAGINACIÓN
+    // =====================================
+
+    controlesPaginacion.addEventListener('click', evento => {
+        const boton = evento.target.closest('.pagina-button');
+
+        if (!boton || boton.disabled) return;
+
+        const pagina = Number(boton.dataset.pagina);
+
+        if (!Number.isInteger(pagina) ||
+            pagina < 1 || pagina > totalPaginas ||
+            pagina === paginaActual) return;
+
+        paginaActual = pagina;
+
+        renderizarCatalogo();
+
+        resultadosCatalogo.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+        });
+    });
+
+    pantallaMovil.addEventListener('change', evento => {
+        PRODUCTOS_POR_PAGINA = evento.matches ? 10 : 30;
+        paginaActual = 1;
+
+        renderizarCatalogo();
     });
 
     // =====================================
@@ -891,31 +978,14 @@ document.addEventListener('DOMContentLoaded', () => {
     // =====================================
 
     irPresupuesto.addEventListener('click', () => {
+        if (!seleccion.length) return;
 
-        if (seleccion.length > 0) {
-            guardarSeleccion();
+        if (guardarSeleccion()) {
             window.location.href = '/presupuesto';
+        } else {
+            contadorSeleccionInferior.textContent =
+                'No se pudo guardar tu selección.';
         }
     });
-
-    // =====================================
-    // PAGINACIÓN RESPONSIVE
-    // =====================================
-
-    pantallaMovil.addEventListener('change', evento => {
-
-        PRODUCTOS_POR_PAGINA = evento.matches ? 10 : 30;
-
-        paginaActual = 1;
-
-        renderizarCatalogo();
-    });
-
-    // =====================================
-    // INICIALIZACIÓN DEL CATÁLOGO
-    // =====================================
-
-    actualizarSeleccion();
-    renderizarCatalogo();
 
 });

@@ -1,3 +1,5 @@
+SET client_encoding = 'UTF8';
+
 BEGIN;
 
 INSERT INTO estados_presupuesto (codigo, nombre)
@@ -8,6 +10,7 @@ VALUES
     ('listo', 'Listo para retiro o envío'),
     ('finalizado', 'Finalizado'),
     ('cancelado', 'Cancelado')
-ON CONFLICT (codigo) DO NOTHING;
+ON CONFLICT (codigo)
+DO UPDATE SET nombre = EXCLUDED.nombre;
 
 COMMIT;

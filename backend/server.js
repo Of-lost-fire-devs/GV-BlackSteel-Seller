@@ -8,6 +8,8 @@ const pageRoutes = require('./routes/page.routes');
 const authRoutes = require('./routes/auth.routes');
 const adminRoutes = require('./routes/admin.routes');
 const clientRoutes = require('./routes/client.routes');
+const catalogRoutes = require('./routes/catalog.routes');
+const budgetRoutes = require('./routes/budget.routes');
 
 const { cargarUsuario } = require('./middlewares/auth.middleware');
 
@@ -49,6 +51,8 @@ app.use(cargarUsuario);
 
 app.use('/admin', adminRoutes);
 app.use('/mi-cuenta', clientRoutes);
+app.use('/api/catalogo', catalogRoutes);
+app.use('/api/presupuestos', budgetRoutes);
 app.use('/', authRoutes);
 app.use('/', pageRoutes);
 
